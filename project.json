@@ -8,7 +8,7 @@
   ],
   "mod_directory": "src/one_click_navy_builder_v63",
   "launcher_file": "src/one_click_navy_builder_v63.mod",
-  "release_sha256": "0c8a0dabf950912f8d6c91695f059dac6f4531a0cb00990c84cd8e8def4a96b6",
+  "release_sha256": "280d537561e6730fdf38425fb655e6c0d61d75354abe3cf43f123b1d2fd22b18",
   "baseline_manifest": "tests/baseline.sha256",
   "batch_families": [
     {
