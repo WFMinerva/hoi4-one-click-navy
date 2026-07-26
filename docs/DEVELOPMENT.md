@@ -57,6 +57,23 @@ python tools/generate_baseline_manifest.py
 4. 证明等价后，才讨论由生成器接管相应文件；
 5. 新舰种使用独立功能分支和最小原型，不与架构迁移混在一个提交中。
 
+## 发布与工坊上传
+
+正式包与工坊上传流程（以 v6.4 为例）：
+
+1. 用户实机验收并宣布稳定后，更新版本字段（`.mod`、`descriptor.mod`、`project.json`），运行 `python tools/generate_baseline_manifest.py` 刷新基线；
+2. 用 `src/` 打包 `一键建设海军_One-Click_Navy_Builder_vX.Y_正式版.zip`（ZIP 不入库），把包 SHA-256 补记到 `project.json`、README 和 `docs/BASELINE.md`；
+3. 打标签 `vX.Y.Z` 并推送；
+4. 工坊上传使用 steamcmd（装在 `F:\steamcmd`，配置 `F:\steamcmd\hoi4_ocnb_workshop.vdf`）：
+
+```powershell
+# 暂存内容 = src/one_click_navy_builder_v63 原样复制到 F:\steamcmd\workshop_content\
+# 登录与 Steam Guard 由用户本人完成：
+F:\steamcmd\steamcmd.exe +login <Steam用户名> +workshop_build_item F:\steamcmd\hoi4_ocnb_workshop.vdf +quit
+```
+
+上传前确认暂存目录与 `src/` 逐文件一致，并更新 VDF 里的 `changenote`。
+
 ## 证据要求
 
 所有结论必须标注为静态确认、日志确认、实机确认、稳定基准、已接受限制或未覆盖。CI 通过只代表静态确认，不能替代 HOI4 实机测试。
