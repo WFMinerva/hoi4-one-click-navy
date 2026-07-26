@@ -48,6 +48,7 @@ Documents/Paradox Interactive/Hearts of Iron IV/mod/
 详细证据与维护纪律见：
 
 - [v6.3 基线记录](docs/BASELINE.md)
+- [开发与自动验证](docs/DEVELOPMENT.md)
 - [项目经验与问题解决手册](docs/PROJECT_EXPERIENCE.zh-CN.md)
 - [v6.3 完整交接单](docs/V6.3_HANDOVER.zh-CN.md)
 - [发布前静态自检报告](docs/V6.3_STATIC_VALIDATION.zh-CN.md)

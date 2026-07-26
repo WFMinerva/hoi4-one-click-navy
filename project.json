@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "project": "One-Click Navy Builder",
+  "stable_version": "6.3",
+  "supported_game_version": "1.19.*",
+  "required_dlc": [
+    "Man the Guns"
+  ],
+  "mod_directory": "src/one_click_navy_builder_v63",
+  "launcher_file": "src/one_click_navy_builder_v63.mod",
+  "release_sha256": "0c8a0dabf950912f8d6c91695f059dac6f4531a0cb00990c84cd8e8def4a96b6",
+  "baseline_manifest": "tests/baseline.sha256",
+  "batch_families": [
+    {
+      "name": "british_destroyers",
+      "glob": "OCNB_HUN_british_destroyers_portsmouth_b*.txt",
+      "oob_prefix": "OCNB_HUN_british_destroyers_portsmouth_",
+      "batches": 256,
+      "ships_per_batch": 10
+    },
+    {
+      "name": "italian_light_cruisers",
+      "glob": "OCNB_HUN_italian_light_cruisers_la_spezia_b*.txt",
+      "oob_prefix": "OCNB_HUN_italian_light_cruisers_la_spezia_",
+      "batches": 256,
+      "ships_per_batch": 10
+    },
+    {
+      "name": "german_submarines",
+      "glob": "OCNB_HUN_german_submarines_kiel_b*.txt",
+      "oob_prefix": "OCNB_HUN_german_submarines_kiel_",
+      "batches": 256,
+      "ships_per_batch": 10
+    }
+  ]
+}
