@@ -114,21 +114,30 @@ DELIVERY_BRANCH = (
 )
 
 CREATE_SHIP_BLOCK = (
-    "\t\t\t\t\t\tcreate_ship = {{\n"
-    "\t\t\t\t\t\t\ttype = {hull}\n"
-    "\t\t\t\t\t\t\tequipment_variant = \"{version_name}\"\n"
-    "\t\t\t\t\t\t\tcreator = ROOT\n"
-    "\t\t\t\t\t\t\tname = \"{ship_name}\"\n"
-    "\t\t\t\t\t\t}}\n"
+    "{i}create_ship = {{\n"
+    "{i}\ttype = {hull}\n"
+    "{i}\tequipment_variant = \"{version_name}\"\n"
+    "{i}\tcreator = ROOT\n"
+    "{i}\tname = \"{ship_name}\"\n"
+    "{i}}}\n"
+)
+
+# Home-preset ships omit the explicit name so the variant's name_group applies.
+PRESET_CREATE_SHIP_BLOCK = (
+    "{i}create_ship = {{\n"
+    "{i}\ttype = {hull}\n"
+    "{i}\tequipment_variant = \"{version_name}\"\n"
+    "{i}\tcreator = ROOT\n"
+    "{i}}}\n"
 )
 
 TRANSFER_SHIP_BLOCK = (
-    "\t\t\t\t\t\ttransfer_ship = {{\n"
-    "\t\t\t\t\t\t\tprefer_name = \"{ship_name}\"\n"
-    "\t\t\t\t\t\t\ttype = {definition}\n"
-    "\t\t\t\t\t\t\ttarget = ROOT\n"
-    "\t\t\t\t\t\t\texclude_refitting = no\n"
-    "\t\t\t\t\t\t}}\n"
+    "{i}transfer_ship = {{\n"
+    "{i}\tprefer_name = \"{ship_name}\"\n"
+    "{i}\ttype = {definition}\n"
+    "{i}\ttarget = ROOT\n"
+    "{i}\texclude_refitting = no\n"
+    "{i}}}\n"
 )
 
 # Not .format()-ed, so braces are literal.
@@ -239,26 +248,81 @@ def render_delivery(family: dict, owner: str, batches: int) -> str:
     text += (
         "\t\t\t\t}\n"
         "\t\t\t\telse = {\n"
-        f"\t\t\t\t\t{family['fallback_owner_tag']} = {{\n"
+    )
+    text += render_home_delivery(family)
+    text += (
+        "\t\t\t\t\telse = {\n"
+        f"\t\t\t\t\t\t{family['fallback_owner_tag']} = {{\n"
     )
     names = [f"{family['ship_name_prefix']} {i:02d}" for i in range(1, 11)]
     for ship_name in names:
         text += CREATE_SHIP_BLOCK.format(
+            i="\t" * 7,
             hull=family["hull"],
             version_name=family["version_name"],
             ship_name=ship_name,
         )
     for ship_name in names:
         text += TRANSFER_SHIP_BLOCK.format(
-            definition=family["definition"], ship_name=ship_name
+            i="\t" * 7, definition=family["definition"], ship_name=ship_name
         )
     text += (
+        "\t\t\t\t\t\t}\n"
+        f"\t\t\t\t\t\tset_country_flag = {slug}_delivery_initialized\n"
         "\t\t\t\t\t}\n"
-        f"\t\t\t\t\tset_country_flag = {slug}_delivery_initialized\n"
         "\t\t\t\t}\n"
     )
     if family["tech_indent_shallow"]:
         text += "\n"
+    return text
+
+
+def render_home_delivery(family: dict) -> str:
+    """Home naval powers receive ships of their own vanilla presets.
+
+    Ships are created directly in ROOT scope with no explicit name, so the
+    preset variant's name_group applies. Britain splits by date because its
+    1936 and 1939 destroyer presets differ.
+    """
+    own = family["own_country"]
+    slug = family["flag_slug"]
+    text = (
+        "\t\t\t\t\tif = {\n"
+        f"\t\t\t\t\t\tlimit = {{ tag = {own['tag']} }}\n"
+    )
+    if own["preset_1939"] is not None:
+        text += (
+            "\t\t\t\t\t\tif = {\n"
+            "\t\t\t\t\t\t\tlimit = { date < 1939.1.1 }\n"
+        )
+        for _ in range(10):
+            text += PRESET_CREATE_SHIP_BLOCK.format(
+                i="\t" * 7,
+                hull=own["preset_1936"]["hull"],
+                version_name=own["preset_1936"]["name"],
+            )
+        text += (
+            "\t\t\t\t\t\t}\n"
+            "\t\t\t\t\t\telse = {\n"
+        )
+        for _ in range(10):
+            text += PRESET_CREATE_SHIP_BLOCK.format(
+                i="\t" * 7,
+                hull=own["preset_1939"]["hull"],
+                version_name=own["preset_1939"]["name"],
+            )
+        text += "\t\t\t\t\t\t}\n"
+    else:
+        for _ in range(10):
+            text += PRESET_CREATE_SHIP_BLOCK.format(
+                i="\t" * 6,
+                hull=own["preset_1936"]["hull"],
+                version_name=own["preset_1936"]["name"],
+            )
+    text += (
+        f"\t\t\t\t\t\tset_country_flag = {slug}_delivery_initialized\n"
+        "\t\t\t\t\t}\n"
+    )
     return text
 
 
