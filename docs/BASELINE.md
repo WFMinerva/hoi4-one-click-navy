@@ -6,7 +6,8 @@
 - 功能分支 `codex/v6.4-own-preset-ships`，检查点提交 `9a284a7`；
 - 证据：用户实机确认测试通过（实机确认）；最近测试启动的 `error.log` 为空（日志确认，仅覆盖该次启动）；静态检查全部通过（静态确认）；
 - `src/` 现与生成器输出逐字节一致（OOB 768 文件 + 决议文件均通过基线比较）；
-- 已打标签 `v6.4.0`；正式包 `一键建设海军_One-Click_Navy_Builder_v6.4_正式版.zip`（809 个文件）SHA-256：`280d537561e6730fdf38425fb655e6c0d61d75354abe3cf43f123b1d2fd22b18`。
+- 已打标签 `v6.4.0`；正式包 `一键建设海军_One-Click_Navy_Builder_v6.4_正式版.zip`（809 个文件）SHA-256：`280d537561e6730fdf38425fb655e6c0d61d75354abe3cf43f123b1d2fd22b18`；
+- 2026-07-27 经 steamcmd 更新 Steam 工坊物品 `3765832437`（`Committing update...Success`），内容为本基线 MOD 目录原样。
 
 ## v6.3（历史基线）
 
