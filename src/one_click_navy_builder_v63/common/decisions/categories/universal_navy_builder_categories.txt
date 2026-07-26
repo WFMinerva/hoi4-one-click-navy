@@ -1,0 +1,12 @@
+universal_navy_builder_category = {
+	icon = GFX_decision_category_naval_treaty
+
+	allowed = {
+		has_dlc = "Man the Guns"
+	}
+
+	visible = {
+		is_ai = no
+		has_dlc = "Man the Guns"
+	}
+}

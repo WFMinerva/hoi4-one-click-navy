@@ -1,0 +1,24 @@
+﻿l_simp_chinese:
+ CHI_beiyang_memorial_category: "北洋水师纪念重建"
+ CHI_beiyang_memorial_category_desc: "以北洋海军旧日名舰与官兵为蓝本，组建一支纪念舰队。该项目独立于现代化主力舰队采购计划。"
+ CHI_rebuild_beiyang_memorial_fleet: "重建北洋水师纪念舰队"
+ CHI_rebuild_beiyang_memorial_fleet_desc: "按北洋水师历史舰艇编成，在上海重建由铁甲舰、巡洋舰、炮舰和鱼雷艇组成的纪念舰队，并延揽北洋海军核心军官。该决议每局只能执行一次，AI不可使用。"
+ CHI_rebuild_beiyang_memorial_fleet_tt: "将在§Y上海§!组建§Y1个舰队§!和§Y2个特遣舰队§!：\n§Y北洋水师主力舰队：21艘§!\n§Y北洋水师鱼雷舰队：16艘§!\n同时新增§Y12名北洋海军核心军官§!。\n本决议与原有现代化主力舰队决议相互独立。"
+ chi_beiyang_memorial.1.t: "北洋水师纪念舰队成军"
+ chi_beiyang_memorial.1.d: "黄浦江畔，定远、镇远以及北洋水师旧日诸舰的舰名再次出现在海军名册之中。新编纪念舰队由二十一艘主力舰艇和十六艘鱼雷艇组成，丁汝昌、刘步蟾、林泰曾、邓世昌等十二名北洋海军核心军官亦奉命入列。国民政府宣布，这支舰队既是对近代海军先驱的纪念，也是重整国家海防意志的象征。"
+ chi_beiyang_memorial.1.a: "此日漫挥天下泪，有公足壮海军威。"
+
+
+ CHI_beiyang_ding_ruchang: "丁汝昌"
+ CHI_beiyang_liu_buchan: "刘步蟾"
+ CHI_beiyang_lin_taizeng: "林泰曾"
+ CHI_beiyang_deng_shichang: "邓世昌"
+ CHI_beiyang_ye_zugui: "叶祖珪"
+ CHI_beiyang_fang_boqian: "方伯谦"
+ CHI_beiyang_lin_yongsheng: "林永升"
+ CHI_beiyang_qiu_baoren: "邱宝仁"
+ CHI_beiyang_huang_jianxun: "黄建勋"
+ CHI_beiyang_lin_luzhong: "林履中"
+ CHI_beiyang_yang_yonglin: "杨用霖"
+ CHI_beiyang_sa_zhenbing: "萨镇冰"
+

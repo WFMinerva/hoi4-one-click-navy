@@ -1,0 +1,21 @@
+# v6.3b1 fixed-port delivery batch 185 for Hungary.
+units = {
+	fleet = {
+		name = "OCNB Portsmouth Delivery Fleet 185"
+		naval_base = 9458
+		task_force = {
+			name = "OCNB British Destroyer Squadron 185"
+			location = 9458
+			ship = { name = "OCNB Battle B185-01" definition = destroyer equipment = { ship_hull_light_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Battle Class" } } }
+			ship = { name = "OCNB Battle B185-02" definition = destroyer equipment = { ship_hull_light_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Battle Class" } } }
+			ship = { name = "OCNB Battle B185-03" definition = destroyer equipment = { ship_hull_light_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Battle Class" } } }
+			ship = { name = "OCNB Battle B185-04" definition = destroyer equipment = { ship_hull_light_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Battle Class" } } }
+			ship = { name = "OCNB Battle B185-05" definition = destroyer equipment = { ship_hull_light_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Battle Class" } } }
+			ship = { name = "OCNB Battle B185-06" definition = destroyer equipment = { ship_hull_light_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Battle Class" } } }
+			ship = { name = "OCNB Battle B185-07" definition = destroyer equipment = { ship_hull_light_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Battle Class" } } }
+			ship = { name = "OCNB Battle B185-08" definition = destroyer equipment = { ship_hull_light_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Battle Class" } } }
+			ship = { name = "OCNB Battle B185-09" definition = destroyer equipment = { ship_hull_light_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Battle Class" } } }
+			ship = { name = "OCNB Battle B185-10" definition = destroyer equipment = { ship_hull_light_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Battle Class" } } }
+		}
+	}
+}

@@ -1,0 +1,21 @@
+# v6.3b1 fixed-port delivery batch 006 for Hungary.
+units = {
+	fleet = {
+		name = "OCNB La Spezia Delivery Fleet 006"
+		naval_base = 6973
+		task_force = {
+			name = "OCNB Italian Light Cruiser Squadron 006"
+			location = 6973
+			ship = { name = "OCNB Italian CL B006-01" definition = light_cruiser equipment = { ship_hull_cruiser_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Italian Advanced Light Cruiser" } } }
+			ship = { name = "OCNB Italian CL B006-02" definition = light_cruiser equipment = { ship_hull_cruiser_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Italian Advanced Light Cruiser" } } }
+			ship = { name = "OCNB Italian CL B006-03" definition = light_cruiser equipment = { ship_hull_cruiser_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Italian Advanced Light Cruiser" } } }
+			ship = { name = "OCNB Italian CL B006-04" definition = light_cruiser equipment = { ship_hull_cruiser_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Italian Advanced Light Cruiser" } } }
+			ship = { name = "OCNB Italian CL B006-05" definition = light_cruiser equipment = { ship_hull_cruiser_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Italian Advanced Light Cruiser" } } }
+			ship = { name = "OCNB Italian CL B006-06" definition = light_cruiser equipment = { ship_hull_cruiser_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Italian Advanced Light Cruiser" } } }
+			ship = { name = "OCNB Italian CL B006-07" definition = light_cruiser equipment = { ship_hull_cruiser_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Italian Advanced Light Cruiser" } } }
+			ship = { name = "OCNB Italian CL B006-08" definition = light_cruiser equipment = { ship_hull_cruiser_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Italian Advanced Light Cruiser" } } }
+			ship = { name = "OCNB Italian CL B006-09" definition = light_cruiser equipment = { ship_hull_cruiser_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Italian Advanced Light Cruiser" } } }
+			ship = { name = "OCNB Italian CL B006-10" definition = light_cruiser equipment = { ship_hull_cruiser_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Italian Advanced Light Cruiser" } } }
+		}
+	}
+}

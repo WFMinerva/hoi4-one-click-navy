@@ -1,0 +1,21 @@
+# v6.3b1 fixed-port delivery batch 145 for Hungary.
+units = {
+	fleet = {
+		name = "OCNB Kiel Delivery Fleet 145"
+		naval_base = 6389
+		task_force = {
+			name = "OCNB Type XXI Submarine Flotilla 145"
+			location = 6389
+			ship = { name = "OCNB Type XXI B145-01" definition = submarine equipment = { ship_hull_submarine_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Type XXI Class" } } }
+			ship = { name = "OCNB Type XXI B145-02" definition = submarine equipment = { ship_hull_submarine_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Type XXI Class" } } }
+			ship = { name = "OCNB Type XXI B145-03" definition = submarine equipment = { ship_hull_submarine_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Type XXI Class" } } }
+			ship = { name = "OCNB Type XXI B145-04" definition = submarine equipment = { ship_hull_submarine_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Type XXI Class" } } }
+			ship = { name = "OCNB Type XXI B145-05" definition = submarine equipment = { ship_hull_submarine_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Type XXI Class" } } }
+			ship = { name = "OCNB Type XXI B145-06" definition = submarine equipment = { ship_hull_submarine_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Type XXI Class" } } }
+			ship = { name = "OCNB Type XXI B145-07" definition = submarine equipment = { ship_hull_submarine_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Type XXI Class" } } }
+			ship = { name = "OCNB Type XXI B145-08" definition = submarine equipment = { ship_hull_submarine_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Type XXI Class" } } }
+			ship = { name = "OCNB Type XXI B145-09" definition = submarine equipment = { ship_hull_submarine_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Type XXI Class" } } }
+			ship = { name = "OCNB Type XXI B145-10" definition = submarine equipment = { ship_hull_submarine_4 = { amount = 1 owner = HUN creator = HUN version_name = "OCNB Type XXI Class" } } }
+		}
+	}
+}

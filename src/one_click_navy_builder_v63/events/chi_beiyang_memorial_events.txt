@@ -1,0 +1,13 @@
+add_namespace = chi_beiyang_memorial
+
+country_event = {
+	id = chi_beiyang_memorial.1
+	title = chi_beiyang_memorial.1.t
+	desc = chi_beiyang_memorial.1.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+
+	option = {
+		name = chi_beiyang_memorial.1.a
+	}
+}

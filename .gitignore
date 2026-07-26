@@ -1,0 +1,35 @@
+# Build and release artifacts
+/build/
+/dist/
+/release/
+*.zip
+*.7z
+*.rar
+
+# HOI4 runtime artifacts
+*.log
+*.sav
+*.hoi4
+/logs/
+/crashes/
+/shadercache/
+
+# Local tooling and editor state
+/.tmp/
+/.cache/
+/.idea/
+/.vscode/
+*.user
+*.bak
+*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Operating system
+Thumbs.db
+Desktop.ini
+.DS_Store
+

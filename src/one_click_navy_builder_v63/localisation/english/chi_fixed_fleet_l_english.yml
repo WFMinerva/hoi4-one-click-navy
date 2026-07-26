@@ -1,0 +1,9 @@
+﻿l_english:
+ CHI_fixed_fleet_category: "Beiyang Fleet Reconstruction Program"
+ CHI_fixed_fleet_category_desc: "Use funds raised overseas to acquire modern warships and rebuild the Republic of China's principal naval force."
+ CHI_receive_fixed_fleet: "Rebuild the Beiyang Fleet"
+ CHI_receive_fixed_fleet_desc: "Use the revolutionary donations raised overseas by Dr. Sun Yat-sen to purchase modern warships from Europe and the United States, forming a carrier-centered capital fleet at Shanghai. This decision may be taken only once per game and is unavailable to the AI."
+ CHI_receive_fixed_fleet_tt: "Form §Y1 fleet§! with §Y1 task force§! at §YShanghai§!:\n§Y4§! Yorktown-class aircraft carriers\n§Y4§! Littorio-class battleships\n§Y16§! Brooklyn-class light cruisers\n§Y32§! Farragut-class destroyers\nEach carrier will embark §Y60 BM-2 carrier naval bombers§!, for a total of §Y240 aircraft§!.\nAlso unlocks the relevant hull and carrier-aircraft technologies."
+ chi_fixed_fleet_decision.1.t: "The Republic of China Rebuilds the Beiyang Fleet"
+ chi_fixed_fleet_decision.1.d: "The revolutionary donations raised overseas by Dr. Sun Yat-sen have finally found a new purpose. Following procurement agreements with European and American countries, a new fleet of aircraft carriers, battleships, cruisers, and destroyers has arrived at Shanghai. The National Government has announced the reconstruction of the Beiyang Fleet to safeguard China's maritime sovereignty."
+ chi_fixed_fleet_decision.1.a: "China's territorial integrity is inviolable!"

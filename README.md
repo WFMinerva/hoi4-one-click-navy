@@ -1,121 +1,61 @@
-# One-Click Navy Builder
+# 一键建设海军 / One-Click Navy Builder
 
 [![Steam Workshop](https://img.shields.io/badge/Steam-Workshop-1b2838?logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=3765832437)
 
-A sandbox-oriented naval expansion mod for **Hearts of Iron IV**.
+《一键建设海军》是面向《钢铁雄心 IV》单人沙盒玩法的玩家专用海军决议 MOD。它允许玩家立即获得预设舰队或舰艇，同时尽量不修改原版流程、AI、国策和无关国家。
 
-This mod adds player-only decisions that allow supported countries to rapidly establish historical or alternative naval forces without manually designing every ship or managing long construction queues.
+当前稳定版本为 **v6.3**，适配 **Hearts of Iron IV 1.19.x**，需要 **Man the Guns**。
 
-Designed for single-player sandbox gameplay.
+## v6.3 功能
 
----
+国家专属内容：
 
-## Features
+- 中华民国（CHI）：现代化北洋水师、北洋水师纪念舰队；
+- 中华人民共和国（PRC）：人民海军、现代化主力舰队；
+- 满洲国（MAN）：日式预设舰队。
 
-### Player-Only Naval Decisions
+全国家通用内容：
 
-The mod provides special decisions available only to the player.
+- 英国风格先进驱逐舰，每次 10 艘；
+- 意大利风格先进轻巡洋舰，每次 10 艘；
+- 德国 XXI 型先进潜艇，每次 10 艘。
 
-The AI will not use these decisions.
+通用决议仅供玩家使用，要求执行国控制至少一个海军基地。科技、舰船预设和生成舰船均归执行国；设计参考国不会因此获得科技、预设或舰船。
 
-The purpose is to provide a faster and more convenient sandbox experience while keeping normal game progression unchanged.
+## 安装
 
----
+仓库中的可加载源码位于 [`src/one_click_navy_builder_v63`](src/one_click_navy_builder_v63)，启动文件为 [`src/one_click_navy_builder_v63.mod`](src/one_click_navy_builder_v63.mod)。
 
-## Supported Countries
+手动安装时，将这两个项目复制到 HOI4 用户 MOD 目录：
 
-Current supported countries:
+```text
+Documents/Paradox Interactive/Hearts of Iron IV/mod/
+├─ one_click_navy_builder_v63/
+└─ one_click_navy_builder_v63.mod
+```
 
-- Republic of China (CHI)
-- Communist China (PRC)
-- Manchukuo (MAN)
+也可以直接使用 [Steam Workshop 版本](https://steamcommunity.com/sharedfiles/filedetails/?id=3765832437)。
 
-More countries may be added in future updates.
+## 稳定性口径
 
----
+- v6.3 正式包 SHA-256：`0c8a0dabf950912f8d6c91695f059dac6f4531a0cb00990c84cd8e8def4a96b6`；
+- 三类通用舰艇的首批与后续批次已由用户实机确认可生成；
+- 当前主要实机回归国家为匈牙利，尚未逐国验证所有玩家国家；
+- 外国固定港口生成后可能被拆成多个预备舰队，这是已接受限制；
+- 每类通用舰艇预置 256 批，不是数学意义上的无限；
+- 稳定确认后没有另行提交一组最终空白日志，因此不宣称“v6.3 最终日志为空”。
 
-# Republic of China / 中华民国
+详细证据与维护纪律见：
 
-## Modernized Main Fleet
+- [v6.3 基线记录](docs/BASELINE.md)
+- [项目经验与问题解决手册](docs/PROJECT_EXPERIENCE.zh-CN.md)
+- [v6.3 完整交接单](docs/V6.3_HANDOVER.zh-CN.md)
+- [发布前静态自检报告](docs/V6.3_STATIC_VALIDATION.zh-CN.md)
 
-A rebuilt modern naval force representing an alternative development path for the Republic of China.
+## 开发
 
-Includes:
+`main` 只保存稳定基线。新功能从独立分支开发，通过静态检查、日志检查和实机验收后再合并。当前计划先建立可重建、可验证的项目架构，再开发日本先进战列舰；美国先进航母及舰载机绑定仍属于高风险后续功能。
 
-- Aircraft carriers
-- Battleships
-- Light cruisers
-- Destroyers
-- Carrier-based naval aircraft
-- Required naval technologies
+仓库暂未声明开源许可证。未经明确许可，不应假定可以再分发或衍生使用。
 
----
-
-## Rebuild the Beiyang Fleet
-
-A commemorative reconstruction of the historical Beiyang Fleet.
-
-This option provides a dedicated fleet inspired by China's first modern navy and its historical legacy.
-
----
-
-# Communist China / 中国共产党
-
-## People's Navy Development
-
-Creates an early People's Liberation Army Navy force.
-
-The design focuses on:
-
-- Early naval capability
-- Soviet-influenced development
-- Historical atmosphere
-
----
-
-# Manchukuo / 满洲国
-
-Provides a preset naval force based on the Japanese naval influence within the Manchukuo scenario.
-
----
-
-## Design Principles
-
-This mod follows several principles:
-
-- Player-only functionality
-- No AI usage
-- No changes to national focus trees
-- No changes to historical events
-- No interference with unrelated countries
-- Designed for single-player sandbox gameplay
-
-The mod does not aim to provide historical balance. It provides a powerful alternative sandbox experience.
-
----
-
-## Compatibility
-
-Designed for:
-
-- Hearts of Iron IV 1.19.x
-- Vanilla-focused gameplay
-
-The mod only adds decisions, technologies, ship designs, and related content required for its own features.
-
----
-
-## Development
-
-Created by **HAPPYADONG**
-
-Steam Workshop:
-
-https://steamcommunity.com/profiles/76561198024627348
-
----
-
-## Related Projects
-
-- Hearts of Iron IV Character Biographies
-- One-Click Sandbox Start
+作者：**HAPPYADONG**

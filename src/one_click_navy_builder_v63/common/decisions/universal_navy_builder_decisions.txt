@@ -1,0 +1,3975 @@
+universal_navy_builder_category = {
+	OCNB_build_british_destroyers = {
+		icon = GFX_decision_generic_naval
+		cost = 0
+		fire_only_once = no
+
+		allowed = {
+			has_dlc = "Man the Guns"
+		}
+
+		visible = {
+			is_ai = no
+			has_dlc = "Man the Guns"
+		}
+
+		available = {
+			is_ai = no
+			has_dlc = "Man the Guns"
+			custom_trigger_tooltip = {
+				tooltip = OCNB_has_controlled_port_tt
+				any_controlled_state = {
+					naval_base > 0
+				}
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = OCNB_build_british_destroyers_tt
+			hidden_effect = {
+				# Each executing country receives the technologies needed to use and reproduce the design.
+				if = {
+					limit = { NOT = { has_country_flag = OCNB_british_destroyer_techs_granted } }
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_light } }
+					set_technology = { early_ship_hull_light = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_ship_hull_light } }
+					set_technology = { basic_ship_hull_light = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_ship_hull_light } }
+					set_technology = { improved_ship_hull_light = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = advanced_ship_hull_light } }
+					set_technology = { advanced_ship_hull_light = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_light_battery } }
+					set_technology = { basic_light_battery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_light_battery } }
+					set_technology = { improved_light_battery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = advanced_light_battery } }
+					set_technology = { advanced_light_battery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_dp_light_battery } }
+					set_technology = { basic_dp_light_battery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_dp_light_battery } }
+					set_technology = { improved_dp_light_battery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = advanced_dp_light_battery } }
+					set_technology = { advanced_dp_light_battery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_torpedo } }
+					set_technology = { basic_torpedo = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_ship_torpedo_launcher } }
+					set_technology = { improved_ship_torpedo_launcher = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = advanced_ship_torpedo_launcher } }
+					set_technology = { advanced_ship_torpedo_launcher = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = modern_ship_torpedo_launcher } }
+					set_technology = { modern_ship_torpedo_launcher = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_depth_charges } }
+					set_technology = { basic_depth_charges = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_depth_charges } }
+					set_technology = { improved_depth_charges = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = advanced_depth_charges } }
+					set_technology = { advanced_depth_charges = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = modern_depth_charges } }
+					set_technology = { modern_depth_charges = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = sonar } }
+					set_technology = { sonar = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_sonar } }
+					set_technology = { improved_sonar = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = advanced_sonar } }
+					set_technology = { advanced_sonar = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = modern_sonar } }
+					set_technology = { modern_sonar = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = electronic_mechanical_engineering } }
+					set_technology = { electronic_mechanical_engineering = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_fire_control_system } }
+					set_technology = { basic_fire_control_system = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_fire_control_system } }
+					set_technology = { improved_fire_control_system = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = advanced_fire_control_system } }
+					set_technology = { advanced_fire_control_system = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = gw_artillery } }
+					set_technology = { gw_artillery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = antiair1 } }
+					set_technology = { antiair1 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = antiair2 } }
+					set_technology = { antiair2 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = antiair3 } }
+					set_technology = { antiair3 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = antiair4 } }
+					set_technology = { antiair4 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = antiair5 } }
+					set_technology = { antiair5 = 1 }
+				}
+					set_country_flag = OCNB_british_destroyer_techs_granted
+				}
+
+				# Save-compatibility migration: v6.3a3 already created the variant but had no delivery-state flag.
+				# Record that state before the variant block runs, so the old fixed-name OOB is not loaded again.
+				if = {
+					limit = {
+						has_country_flag = OCNB_battle_class_variant_created_v2
+						NOT = { has_country_flag = OCNB_british_destroyer_delivery_initialized }
+					}
+					set_country_flag = OCNB_british_destroyer_legacy_delivery_detected
+				}
+
+				# Each executing country creates and owns its own Battle Class-style design.
+				# No technology or variant is granted to Britain or any other reference country.
+				if = {
+					limit = { NOT = { has_country_flag = OCNB_battle_class_variant_created_v2 } }
+					create_equipment_variant = {
+						name = "OCNB Battle Class"
+						type = ship_hull_light_4
+						parent_version = 0
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = dp_light_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_4
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+							fixed_ship_radar_slot = ship_sonar_4
+							fixed_ship_engine_slot = light_ship_engine_4
+							fixed_ship_torpedo_slot = ship_torpedo_4
+							front_1_custom_slot = dp_light_battery_4
+							mid_1_custom_slot = ship_torpedo_4
+							mid_2_custom_slot = ship_anti_air_4
+							rear_1_custom_slot = ship_depth_charge_4
+						}
+					}
+					set_country_flag = OCNB_battle_class_variant_created_v2
+				}
+
+				# Every Hungary delivery uses a fixed-port OOB with a unique batch name set.
+				add_manpower = 4000
+				if = {
+					limit = { tag = HUN }
+					# Save migration: v6.3b/v6.3a4 had already delivered the first fixed-name batch.
+					if = {
+						limit = { NOT = { has_variable = OCNB_british_destroyer_delivery_count } }
+						if = {
+							limit = { OR = { has_country_flag = OCNB_british_destroyer_delivery_initialized has_country_flag = OCNB_british_destroyer_legacy_delivery_detected } }
+							set_variable = { OCNB_british_destroyer_delivery_count = 1 }
+						}
+						else = {
+							set_variable = { OCNB_british_destroyer_delivery_count = 0 }
+						}
+					}
+					if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 0 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b001"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 1 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b002"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 2 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b003"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 3 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b004"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 4 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b005"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 5 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b006"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 6 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b007"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 7 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b008"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 8 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b009"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 9 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b010"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 10 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b011"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 11 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b012"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 12 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b013"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 13 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b014"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 14 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b015"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 15 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b016"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 16 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b017"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 17 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b018"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 18 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b019"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 19 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b020"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 20 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b021"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 21 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b022"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 22 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b023"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 23 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b024"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 24 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b025"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 25 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b026"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 26 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b027"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 27 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b028"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 28 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b029"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 29 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b030"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 30 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b031"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 31 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b032"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 32 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b033"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 33 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b034"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 34 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b035"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 35 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b036"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 36 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b037"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 37 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b038"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 38 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b039"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 39 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b040"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 40 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b041"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 41 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b042"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 42 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b043"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 43 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b044"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 44 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b045"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 45 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b046"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 46 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b047"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 47 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b048"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 48 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b049"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 49 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b050"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 50 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b051"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 51 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b052"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 52 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b053"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 53 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b054"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 54 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b055"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 55 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b056"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 56 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b057"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 57 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b058"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 58 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b059"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 59 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b060"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 60 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b061"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 61 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b062"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 62 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b063"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 63 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b064"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 64 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b065"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 65 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b066"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 66 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b067"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 67 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b068"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 68 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b069"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 69 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b070"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 70 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b071"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 71 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b072"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 72 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b073"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 73 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b074"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 74 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b075"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 75 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b076"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 76 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b077"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 77 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b078"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 78 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b079"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 79 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b080"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 80 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b081"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 81 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b082"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 82 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b083"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 83 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b084"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 84 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b085"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 85 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b086"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 86 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b087"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 87 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b088"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 88 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b089"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 89 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b090"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 90 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b091"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 91 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b092"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 92 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b093"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 93 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b094"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 94 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b095"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 95 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b096"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 96 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b097"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 97 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b098"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 98 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b099"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 99 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b100"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 100 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b101"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 101 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b102"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 102 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b103"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 103 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b104"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 104 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b105"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 105 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b106"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 106 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b107"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 107 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b108"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 108 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b109"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 109 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b110"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 110 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b111"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 111 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b112"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 112 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b113"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 113 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b114"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 114 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b115"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 115 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b116"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 116 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b117"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 117 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b118"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 118 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b119"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 119 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b120"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 120 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b121"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 121 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b122"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 122 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b123"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 123 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b124"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 124 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b125"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 125 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b126"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 126 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b127"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 127 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b128"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 128 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b129"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 129 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b130"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 130 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b131"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 131 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b132"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 132 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b133"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 133 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b134"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 134 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b135"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 135 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b136"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 136 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b137"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 137 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b138"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 138 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b139"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 139 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b140"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 140 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b141"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 141 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b142"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 142 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b143"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 143 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b144"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 144 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b145"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 145 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b146"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 146 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b147"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 147 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b148"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 148 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b149"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 149 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b150"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 150 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b151"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 151 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b152"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 152 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b153"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 153 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b154"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 154 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b155"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 155 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b156"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 156 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b157"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 157 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b158"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 158 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b159"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 159 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b160"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 160 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b161"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 161 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b162"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 162 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b163"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 163 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b164"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 164 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b165"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 165 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b166"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 166 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b167"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 167 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b168"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 168 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b169"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 169 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b170"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 170 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b171"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 171 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b172"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 172 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b173"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 173 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b174"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 174 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b175"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 175 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b176"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 176 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b177"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 177 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b178"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 178 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b179"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 179 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b180"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 180 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b181"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 181 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b182"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 182 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b183"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 183 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b184"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 184 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b185"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 185 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b186"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 186 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b187"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 187 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b188"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 188 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b189"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 189 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b190"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 190 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b191"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 191 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b192"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 192 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b193"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 193 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b194"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 194 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b195"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 195 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b196"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 196 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b197"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 197 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b198"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 198 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b199"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 199 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b200"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 200 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b201"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 201 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b202"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 202 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b203"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 203 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b204"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 204 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b205"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 205 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b206"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 206 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b207"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 207 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b208"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 208 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b209"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 209 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b210"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 210 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b211"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 211 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b212"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 212 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b213"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 213 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b214"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 214 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b215"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 215 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b216"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 216 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b217"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 217 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b218"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 218 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b219"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 219 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b220"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 220 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b221"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 221 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b222"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 222 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b223"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 223 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b224"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 224 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b225"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 225 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b226"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 226 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b227"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 227 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b228"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 228 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b229"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 229 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b230"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 230 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b231"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 231 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b232"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 232 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b233"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 233 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b234"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 234 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b235"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 235 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b236"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 236 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b237"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 237 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b238"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 238 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b239"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 239 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b240"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 240 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b241"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 241 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b242"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 242 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b243"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 243 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b244"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 244 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b245"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 245 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b246"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 246 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b247"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 247 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b248"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 248 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b249"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 249 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b250"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 250 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b251"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 251 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b252"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 252 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b253"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 253 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b254"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 254 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b255"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_british_destroyer_delivery_count = 255 } }
+						load_oob = "OCNB_HUN_british_destroyers_portsmouth_b256"
+					}
+					add_to_variable = { OCNB_british_destroyer_delivery_count = 1 }
+					set_country_flag = OCNB_british_destroyer_delivery_initialized
+					clr_country_flag = OCNB_british_destroyer_legacy_delivery_detected
+				}
+				else = {
+					ENG = {
+						create_ship = {
+							type = ship_hull_light_4
+							equipment_variant = "OCNB Battle Class"
+							creator = ROOT
+							name = "OCNB Battle 01"
+						}
+						create_ship = {
+							type = ship_hull_light_4
+							equipment_variant = "OCNB Battle Class"
+							creator = ROOT
+							name = "OCNB Battle 02"
+						}
+						create_ship = {
+							type = ship_hull_light_4
+							equipment_variant = "OCNB Battle Class"
+							creator = ROOT
+							name = "OCNB Battle 03"
+						}
+						create_ship = {
+							type = ship_hull_light_4
+							equipment_variant = "OCNB Battle Class"
+							creator = ROOT
+							name = "OCNB Battle 04"
+						}
+						create_ship = {
+							type = ship_hull_light_4
+							equipment_variant = "OCNB Battle Class"
+							creator = ROOT
+							name = "OCNB Battle 05"
+						}
+						create_ship = {
+							type = ship_hull_light_4
+							equipment_variant = "OCNB Battle Class"
+							creator = ROOT
+							name = "OCNB Battle 06"
+						}
+						create_ship = {
+							type = ship_hull_light_4
+							equipment_variant = "OCNB Battle Class"
+							creator = ROOT
+							name = "OCNB Battle 07"
+						}
+						create_ship = {
+							type = ship_hull_light_4
+							equipment_variant = "OCNB Battle Class"
+							creator = ROOT
+							name = "OCNB Battle 08"
+						}
+						create_ship = {
+							type = ship_hull_light_4
+							equipment_variant = "OCNB Battle Class"
+							creator = ROOT
+							name = "OCNB Battle 09"
+						}
+						create_ship = {
+							type = ship_hull_light_4
+							equipment_variant = "OCNB Battle Class"
+							creator = ROOT
+							name = "OCNB Battle 10"
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Battle 01"
+							type = destroyer
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Battle 02"
+							type = destroyer
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Battle 03"
+							type = destroyer
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Battle 04"
+							type = destroyer
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Battle 05"
+							type = destroyer
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Battle 06"
+							type = destroyer
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Battle 07"
+							type = destroyer
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Battle 08"
+							type = destroyer
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Battle 09"
+							type = destroyer
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Battle 10"
+							type = destroyer
+							target = ROOT
+							exclude_refitting = no
+						}
+					}
+					set_country_flag = OCNB_british_destroyer_delivery_initialized
+				}
+
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	OCNB_build_italian_light_cruisers = {
+		icon = GFX_decision_generic_naval
+		cost = 0
+		fire_only_once = no
+
+		allowed = {
+			has_dlc = "Man the Guns"
+		}
+
+		visible = {
+			is_ai = no
+			has_dlc = "Man the Guns"
+		}
+
+		available = {
+			is_ai = no
+			has_dlc = "Man the Guns"
+			custom_trigger_tooltip = {
+				tooltip = OCNB_has_controlled_port_tt
+				any_controlled_state = {
+					naval_base > 0
+				}
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = OCNB_build_italian_light_cruisers_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = OCNB_italian_light_cruiser_techs_granted } }
+					if = {
+						limit = { NOT = { has_tech = early_ship_hull_cruiser } }
+						set_technology = { early_ship_hull_cruiser = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = basic_ship_hull_cruiser } }
+						set_technology = { basic_ship_hull_cruiser = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = improved_ship_hull_cruiser } }
+						set_technology = { improved_ship_hull_cruiser = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = advanced_ship_hull_cruiser } }
+						set_technology = { advanced_ship_hull_cruiser = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = basic_light_battery } }
+						set_technology = { basic_light_battery = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = improved_light_battery } }
+						set_technology = { improved_light_battery = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = advanced_light_battery } }
+						set_technology = { advanced_light_battery = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = gw_artillery } }
+						set_technology = { gw_artillery = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = antiair1 } }
+						set_technology = { antiair1 = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = antiair2 } }
+						set_technology = { antiair2 = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = antiair3 } }
+						set_technology = { antiair3 = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = antiair4 } }
+						set_technology = { antiair4 = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = antiair5 } }
+						set_technology = { antiair5 = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = electronic_mechanical_engineering } }
+						set_technology = { electronic_mechanical_engineering = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = basic_fire_control_system } }
+						set_technology = { basic_fire_control_system = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = improved_fire_control_system } }
+						set_technology = { improved_fire_control_system = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = advanced_fire_control_system } }
+						set_technology = { advanced_fire_control_system = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = centimetric_radar } }
+						set_technology = { centimetric_radar = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = phased_array } }
+						set_technology = { phased_array = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = monopulse_radar } }
+						set_technology = { monopulse_radar = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = basic_torpedo } }
+						set_technology = { basic_torpedo = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = improved_ship_torpedo_launcher } }
+						set_technology = { improved_ship_torpedo_launcher = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = advanced_ship_torpedo_launcher } }
+						set_technology = { advanced_ship_torpedo_launcher = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = modern_ship_torpedo_launcher } }
+						set_technology = { modern_ship_torpedo_launcher = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = basic_heavy_armor_scheme } }
+						set_technology = { basic_heavy_armor_scheme = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = improved_heavy_armor_scheme } }
+						set_technology = { improved_heavy_armor_scheme = 1 }
+					}
+					set_country_flag = OCNB_italian_light_cruiser_techs_granted
+				}
+
+				if = {
+					limit = { NOT = { has_country_flag = OCNB_italian_light_cruiser_variant_created } }
+					create_equipment_variant = {
+						name = "OCNB Italian Advanced Light Cruiser"
+						type = ship_hull_cruiser_4
+						parent_version = 0
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_light_medium_battery_4
+							fixed_ship_anti_air_slot = ship_anti_air_4
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+							fixed_ship_radar_slot = ship_radar_4
+							fixed_ship_engine_slot = cruiser_ship_engine_4
+							fixed_ship_armor_slot = ship_armor_cruiser_4
+							front_1_custom_slot = ship_anti_air_4
+							mid_1_custom_slot = ship_torpedo_4
+							mid_2_custom_slot = ship_airplane_launcher_2
+							rear_1_custom_slot = ship_light_medium_battery_4
+							rear_2_custom_slot = ship_anti_air_4
+						}
+					}
+					set_country_flag = OCNB_italian_light_cruiser_variant_created
+				}
+
+				add_manpower = 12000
+				if = {
+					limit = { tag = HUN }
+					# Save migration: v6.3b/v6.3a4 had already delivered the first fixed-name batch.
+					if = {
+						limit = { NOT = { has_variable = OCNB_italian_light_cruiser_delivery_count } }
+						if = {
+							limit = { has_country_flag = OCNB_italian_light_cruiser_delivery_initialized }
+							set_variable = { OCNB_italian_light_cruiser_delivery_count = 1 }
+						}
+						else = {
+							set_variable = { OCNB_italian_light_cruiser_delivery_count = 0 }
+						}
+					}
+					if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 0 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b001"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 1 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b002"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 2 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b003"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 3 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b004"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 4 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b005"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 5 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b006"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 6 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b007"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 7 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b008"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 8 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b009"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 9 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b010"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 10 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b011"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 11 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b012"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 12 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b013"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 13 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b014"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 14 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b015"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 15 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b016"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 16 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b017"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 17 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b018"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 18 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b019"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 19 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b020"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 20 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b021"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 21 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b022"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 22 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b023"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 23 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b024"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 24 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b025"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 25 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b026"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 26 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b027"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 27 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b028"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 28 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b029"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 29 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b030"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 30 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b031"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 31 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b032"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 32 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b033"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 33 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b034"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 34 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b035"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 35 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b036"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 36 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b037"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 37 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b038"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 38 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b039"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 39 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b040"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 40 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b041"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 41 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b042"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 42 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b043"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 43 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b044"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 44 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b045"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 45 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b046"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 46 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b047"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 47 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b048"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 48 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b049"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 49 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b050"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 50 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b051"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 51 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b052"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 52 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b053"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 53 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b054"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 54 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b055"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 55 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b056"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 56 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b057"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 57 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b058"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 58 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b059"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 59 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b060"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 60 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b061"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 61 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b062"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 62 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b063"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 63 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b064"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 64 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b065"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 65 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b066"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 66 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b067"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 67 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b068"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 68 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b069"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 69 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b070"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 70 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b071"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 71 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b072"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 72 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b073"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 73 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b074"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 74 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b075"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 75 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b076"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 76 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b077"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 77 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b078"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 78 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b079"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 79 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b080"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 80 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b081"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 81 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b082"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 82 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b083"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 83 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b084"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 84 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b085"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 85 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b086"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 86 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b087"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 87 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b088"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 88 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b089"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 89 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b090"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 90 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b091"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 91 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b092"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 92 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b093"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 93 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b094"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 94 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b095"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 95 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b096"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 96 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b097"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 97 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b098"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 98 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b099"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 99 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b100"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 100 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b101"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 101 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b102"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 102 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b103"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 103 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b104"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 104 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b105"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 105 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b106"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 106 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b107"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 107 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b108"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 108 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b109"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 109 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b110"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 110 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b111"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 111 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b112"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 112 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b113"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 113 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b114"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 114 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b115"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 115 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b116"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 116 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b117"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 117 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b118"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 118 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b119"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 119 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b120"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 120 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b121"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 121 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b122"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 122 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b123"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 123 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b124"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 124 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b125"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 125 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b126"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 126 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b127"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 127 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b128"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 128 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b129"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 129 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b130"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 130 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b131"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 131 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b132"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 132 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b133"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 133 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b134"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 134 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b135"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 135 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b136"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 136 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b137"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 137 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b138"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 138 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b139"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 139 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b140"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 140 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b141"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 141 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b142"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 142 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b143"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 143 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b144"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 144 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b145"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 145 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b146"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 146 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b147"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 147 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b148"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 148 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b149"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 149 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b150"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 150 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b151"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 151 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b152"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 152 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b153"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 153 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b154"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 154 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b155"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 155 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b156"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 156 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b157"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 157 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b158"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 158 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b159"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 159 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b160"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 160 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b161"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 161 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b162"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 162 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b163"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 163 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b164"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 164 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b165"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 165 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b166"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 166 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b167"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 167 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b168"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 168 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b169"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 169 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b170"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 170 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b171"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 171 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b172"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 172 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b173"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 173 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b174"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 174 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b175"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 175 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b176"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 176 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b177"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 177 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b178"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 178 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b179"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 179 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b180"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 180 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b181"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 181 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b182"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 182 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b183"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 183 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b184"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 184 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b185"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 185 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b186"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 186 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b187"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 187 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b188"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 188 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b189"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 189 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b190"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 190 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b191"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 191 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b192"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 192 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b193"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 193 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b194"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 194 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b195"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 195 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b196"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 196 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b197"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 197 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b198"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 198 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b199"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 199 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b200"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 200 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b201"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 201 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b202"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 202 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b203"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 203 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b204"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 204 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b205"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 205 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b206"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 206 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b207"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 207 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b208"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 208 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b209"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 209 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b210"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 210 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b211"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 211 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b212"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 212 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b213"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 213 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b214"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 214 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b215"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 215 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b216"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 216 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b217"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 217 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b218"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 218 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b219"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 219 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b220"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 220 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b221"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 221 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b222"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 222 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b223"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 223 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b224"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 224 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b225"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 225 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b226"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 226 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b227"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 227 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b228"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 228 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b229"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 229 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b230"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 230 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b231"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 231 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b232"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 232 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b233"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 233 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b234"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 234 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b235"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 235 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b236"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 236 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b237"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 237 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b238"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 238 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b239"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 239 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b240"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 240 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b241"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 241 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b242"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 242 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b243"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 243 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b244"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 244 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b245"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 245 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b246"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 246 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b247"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 247 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b248"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 248 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b249"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 249 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b250"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 250 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b251"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 251 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b252"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 252 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b253"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 253 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b254"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 254 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b255"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_italian_light_cruiser_delivery_count = 255 } }
+						load_oob = "OCNB_HUN_italian_light_cruisers_la_spezia_b256"
+					}
+					add_to_variable = { OCNB_italian_light_cruiser_delivery_count = 1 }
+					set_country_flag = OCNB_italian_light_cruiser_delivery_initialized
+				}
+				else = {
+					ITA = {
+						create_ship = {
+							type = ship_hull_cruiser_4
+							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							creator = ROOT
+							name = "OCNB Italian CL 01"
+						}
+						create_ship = {
+							type = ship_hull_cruiser_4
+							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							creator = ROOT
+							name = "OCNB Italian CL 02"
+						}
+						create_ship = {
+							type = ship_hull_cruiser_4
+							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							creator = ROOT
+							name = "OCNB Italian CL 03"
+						}
+						create_ship = {
+							type = ship_hull_cruiser_4
+							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							creator = ROOT
+							name = "OCNB Italian CL 04"
+						}
+						create_ship = {
+							type = ship_hull_cruiser_4
+							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							creator = ROOT
+							name = "OCNB Italian CL 05"
+						}
+						create_ship = {
+							type = ship_hull_cruiser_4
+							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							creator = ROOT
+							name = "OCNB Italian CL 06"
+						}
+						create_ship = {
+							type = ship_hull_cruiser_4
+							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							creator = ROOT
+							name = "OCNB Italian CL 07"
+						}
+						create_ship = {
+							type = ship_hull_cruiser_4
+							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							creator = ROOT
+							name = "OCNB Italian CL 08"
+						}
+						create_ship = {
+							type = ship_hull_cruiser_4
+							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							creator = ROOT
+							name = "OCNB Italian CL 09"
+						}
+						create_ship = {
+							type = ship_hull_cruiser_4
+							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							creator = ROOT
+							name = "OCNB Italian CL 10"
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Italian CL 01"
+							type = light_cruiser
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Italian CL 02"
+							type = light_cruiser
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Italian CL 03"
+							type = light_cruiser
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Italian CL 04"
+							type = light_cruiser
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Italian CL 05"
+							type = light_cruiser
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Italian CL 06"
+							type = light_cruiser
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Italian CL 07"
+							type = light_cruiser
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Italian CL 08"
+							type = light_cruiser
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Italian CL 09"
+							type = light_cruiser
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Italian CL 10"
+							type = light_cruiser
+							target = ROOT
+							exclude_refitting = no
+						}
+					}
+					set_country_flag = OCNB_italian_light_cruiser_delivery_initialized
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	OCNB_build_german_submarines = {
+		icon = GFX_decision_generic_naval
+		cost = 0
+		fire_only_once = no
+
+		allowed = {
+			has_dlc = "Man the Guns"
+		}
+
+		visible = {
+			is_ai = no
+			has_dlc = "Man the Guns"
+		}
+
+		available = {
+			is_ai = no
+			has_dlc = "Man the Guns"
+			custom_trigger_tooltip = {
+				tooltip = OCNB_has_controlled_port_tt
+				any_controlled_state = {
+					naval_base > 0
+				}
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = OCNB_build_german_submarines_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_country_flag = OCNB_german_submarine_techs_granted } }
+					if = {
+						limit = { NOT = { has_tech = early_ship_hull_submarine } }
+						set_technology = { early_ship_hull_submarine = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = basic_ship_hull_submarine } }
+						set_technology = { basic_ship_hull_submarine = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = improved_ship_hull_submarine } }
+						set_technology = { improved_ship_hull_submarine = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = advanced_ship_hull_submarine } }
+						set_technology = { advanced_ship_hull_submarine = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = basic_torpedo } }
+						set_technology = { basic_torpedo = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = improved_ship_torpedo_launcher } }
+						set_technology = { improved_ship_torpedo_launcher = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = advanced_ship_torpedo_launcher } }
+						set_technology = { advanced_ship_torpedo_launcher = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = modern_ship_torpedo_launcher } }
+						set_technology = { modern_ship_torpedo_launcher = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = basic_submarine_snorkel } }
+						set_technology = { basic_submarine_snorkel = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = improved_submarine_snorkel } }
+						set_technology = { improved_submarine_snorkel = 1 }
+					}
+					set_country_flag = OCNB_german_submarine_techs_granted
+				}
+
+				if = {
+					limit = { NOT = { has_country_flag = OCNB_german_submarine_variant_created } }
+					create_equipment_variant = {
+						name = "OCNB Type XXI Class"
+						type = ship_hull_submarine_4
+						parent_version = 0
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_engine_slot = sub_ship_engine_4
+							fixed_ship_torpedo_slot = ship_torpedo_sub_4
+							front_1_custom_slot = ship_torpedo_sub_4
+							mid_1_custom_slot = ship_sub_snorkel_2
+							rear_1_custom_slot = ship_torpedo_sub_4
+						}
+					}
+					set_country_flag = OCNB_german_submarine_variant_created
+				}
+
+				add_manpower = 3000
+				if = {
+					limit = { tag = HUN }
+					# Save migration: v6.3b/v6.3a4 had already delivered the first fixed-name batch.
+					if = {
+						limit = { NOT = { has_variable = OCNB_german_submarine_delivery_count } }
+						if = {
+							limit = { has_country_flag = OCNB_german_submarine_delivery_initialized }
+							set_variable = { OCNB_german_submarine_delivery_count = 1 }
+						}
+						else = {
+							set_variable = { OCNB_german_submarine_delivery_count = 0 }
+						}
+					}
+					if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 0 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b001"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 1 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b002"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 2 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b003"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 3 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b004"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 4 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b005"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 5 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b006"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 6 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b007"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 7 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b008"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 8 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b009"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 9 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b010"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 10 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b011"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 11 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b012"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 12 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b013"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 13 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b014"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 14 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b015"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 15 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b016"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 16 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b017"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 17 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b018"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 18 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b019"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 19 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b020"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 20 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b021"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 21 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b022"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 22 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b023"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 23 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b024"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 24 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b025"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 25 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b026"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 26 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b027"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 27 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b028"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 28 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b029"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 29 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b030"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 30 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b031"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 31 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b032"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 32 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b033"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 33 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b034"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 34 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b035"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 35 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b036"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 36 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b037"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 37 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b038"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 38 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b039"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 39 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b040"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 40 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b041"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 41 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b042"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 42 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b043"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 43 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b044"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 44 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b045"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 45 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b046"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 46 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b047"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 47 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b048"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 48 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b049"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 49 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b050"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 50 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b051"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 51 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b052"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 52 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b053"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 53 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b054"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 54 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b055"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 55 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b056"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 56 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b057"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 57 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b058"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 58 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b059"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 59 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b060"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 60 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b061"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 61 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b062"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 62 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b063"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 63 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b064"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 64 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b065"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 65 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b066"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 66 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b067"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 67 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b068"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 68 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b069"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 69 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b070"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 70 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b071"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 71 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b072"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 72 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b073"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 73 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b074"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 74 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b075"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 75 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b076"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 76 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b077"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 77 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b078"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 78 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b079"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 79 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b080"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 80 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b081"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 81 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b082"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 82 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b083"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 83 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b084"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 84 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b085"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 85 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b086"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 86 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b087"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 87 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b088"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 88 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b089"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 89 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b090"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 90 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b091"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 91 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b092"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 92 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b093"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 93 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b094"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 94 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b095"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 95 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b096"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 96 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b097"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 97 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b098"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 98 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b099"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 99 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b100"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 100 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b101"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 101 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b102"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 102 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b103"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 103 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b104"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 104 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b105"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 105 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b106"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 106 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b107"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 107 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b108"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 108 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b109"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 109 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b110"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 110 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b111"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 111 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b112"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 112 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b113"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 113 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b114"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 114 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b115"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 115 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b116"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 116 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b117"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 117 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b118"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 118 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b119"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 119 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b120"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 120 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b121"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 121 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b122"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 122 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b123"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 123 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b124"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 124 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b125"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 125 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b126"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 126 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b127"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 127 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b128"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 128 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b129"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 129 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b130"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 130 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b131"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 131 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b132"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 132 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b133"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 133 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b134"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 134 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b135"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 135 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b136"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 136 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b137"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 137 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b138"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 138 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b139"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 139 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b140"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 140 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b141"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 141 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b142"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 142 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b143"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 143 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b144"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 144 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b145"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 145 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b146"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 146 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b147"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 147 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b148"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 148 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b149"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 149 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b150"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 150 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b151"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 151 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b152"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 152 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b153"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 153 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b154"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 154 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b155"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 155 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b156"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 156 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b157"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 157 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b158"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 158 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b159"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 159 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b160"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 160 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b161"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 161 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b162"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 162 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b163"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 163 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b164"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 164 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b165"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 165 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b166"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 166 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b167"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 167 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b168"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 168 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b169"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 169 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b170"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 170 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b171"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 171 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b172"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 172 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b173"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 173 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b174"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 174 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b175"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 175 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b176"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 176 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b177"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 177 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b178"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 178 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b179"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 179 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b180"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 180 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b181"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 181 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b182"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 182 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b183"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 183 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b184"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 184 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b185"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 185 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b186"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 186 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b187"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 187 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b188"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 188 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b189"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 189 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b190"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 190 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b191"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 191 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b192"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 192 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b193"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 193 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b194"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 194 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b195"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 195 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b196"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 196 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b197"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 197 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b198"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 198 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b199"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 199 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b200"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 200 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b201"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 201 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b202"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 202 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b203"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 203 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b204"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 204 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b205"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 205 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b206"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 206 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b207"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 207 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b208"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 208 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b209"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 209 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b210"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 210 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b211"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 211 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b212"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 212 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b213"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 213 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b214"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 214 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b215"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 215 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b216"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 216 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b217"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 217 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b218"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 218 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b219"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 219 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b220"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 220 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b221"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 221 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b222"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 222 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b223"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 223 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b224"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 224 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b225"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 225 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b226"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 226 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b227"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 227 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b228"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 228 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b229"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 229 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b230"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 230 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b231"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 231 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b232"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 232 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b233"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 233 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b234"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 234 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b235"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 235 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b236"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 236 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b237"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 237 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b238"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 238 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b239"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 239 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b240"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 240 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b241"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 241 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b242"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 242 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b243"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 243 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b244"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 244 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b245"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 245 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b246"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 246 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b247"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 247 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b248"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 248 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b249"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 249 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b250"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 250 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b251"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 251 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b252"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 252 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b253"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 253 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b254"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 254 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b255"
+					}
+					else_if = {
+						limit = { check_variable = { OCNB_german_submarine_delivery_count = 255 } }
+						load_oob = "OCNB_HUN_german_submarines_kiel_b256"
+					}
+					add_to_variable = { OCNB_german_submarine_delivery_count = 1 }
+					set_country_flag = OCNB_german_submarine_delivery_initialized
+				}
+				else = {
+					GER = {
+						create_ship = {
+							type = ship_hull_submarine_4
+							equipment_variant = "OCNB Type XXI Class"
+							creator = ROOT
+							name = "OCNB Type XXI 01"
+						}
+						create_ship = {
+							type = ship_hull_submarine_4
+							equipment_variant = "OCNB Type XXI Class"
+							creator = ROOT
+							name = "OCNB Type XXI 02"
+						}
+						create_ship = {
+							type = ship_hull_submarine_4
+							equipment_variant = "OCNB Type XXI Class"
+							creator = ROOT
+							name = "OCNB Type XXI 03"
+						}
+						create_ship = {
+							type = ship_hull_submarine_4
+							equipment_variant = "OCNB Type XXI Class"
+							creator = ROOT
+							name = "OCNB Type XXI 04"
+						}
+						create_ship = {
+							type = ship_hull_submarine_4
+							equipment_variant = "OCNB Type XXI Class"
+							creator = ROOT
+							name = "OCNB Type XXI 05"
+						}
+						create_ship = {
+							type = ship_hull_submarine_4
+							equipment_variant = "OCNB Type XXI Class"
+							creator = ROOT
+							name = "OCNB Type XXI 06"
+						}
+						create_ship = {
+							type = ship_hull_submarine_4
+							equipment_variant = "OCNB Type XXI Class"
+							creator = ROOT
+							name = "OCNB Type XXI 07"
+						}
+						create_ship = {
+							type = ship_hull_submarine_4
+							equipment_variant = "OCNB Type XXI Class"
+							creator = ROOT
+							name = "OCNB Type XXI 08"
+						}
+						create_ship = {
+							type = ship_hull_submarine_4
+							equipment_variant = "OCNB Type XXI Class"
+							creator = ROOT
+							name = "OCNB Type XXI 09"
+						}
+						create_ship = {
+							type = ship_hull_submarine_4
+							equipment_variant = "OCNB Type XXI Class"
+							creator = ROOT
+							name = "OCNB Type XXI 10"
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Type XXI 01"
+							type = submarine
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Type XXI 02"
+							type = submarine
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Type XXI 03"
+							type = submarine
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Type XXI 04"
+							type = submarine
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Type XXI 05"
+							type = submarine
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Type XXI 06"
+							type = submarine
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Type XXI 07"
+							type = submarine
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Type XXI 08"
+							type = submarine
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Type XXI 09"
+							type = submarine
+							target = ROOT
+							exclude_refitting = no
+						}
+						transfer_ship = {
+							prefer_name = "OCNB Type XXI 10"
+							type = submarine
+							target = ROOT
+							exclude_refitting = no
+						}
+					}
+					set_country_flag = OCNB_german_submarine_delivery_initialized
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

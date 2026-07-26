@@ -1,0 +1,54 @@
+﻿# Loaded by the independent Beiyang Memorial Fleet decision.
+# Requires Man the Guns. One fleet and two task forces at Shanghai (province 7014).
+
+units = {
+	fleet = {
+		name = "Beiyang Fleet / 北洋水师"
+		naval_base = 7014 # Shanghai
+		task_force = {
+			name = "Beiyang Main Force / 北洋水师主力舰队"
+			location = 7014 # Shanghai
+			ship = { name = "Dingyuan / 定远号" definition = heavy_cruiser equipment = { ship_hull_cruiser_coastal_defense_ship = { amount = 1 owner = SWE creator = SWE version_name = "Sverige Class" } } }
+			ship = { name = "Zhenyuan / 镇远号" definition = heavy_cruiser equipment = { ship_hull_cruiser_coastal_defense_ship = { amount = 1 owner = SWE creator = SWE version_name = "Sverige Class" } } }
+			ship = { name = "Haiqi / 海圻号" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = ENG creator = ENG version_name = "Danae Class" } } }
+			ship = { name = "Haitian / 海天号" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = ENG creator = ENG version_name = "Danae Class" } } }
+			ship = { name = "Hairong / 海容号" definition = light_cruiser equipment = { ship_hull_cruiser_coastal_defense_ship = { amount = 1 owner = CHI creator = CHI version_name = "Hai Yung Class" } } }
+			ship = { name = "Haichou / 海筹号" definition = light_cruiser equipment = { ship_hull_cruiser_coastal_defense_ship = { amount = 1 owner = CHI creator = CHI version_name = "Hai Yung Class" } } }
+			ship = { name = "Haichen / 海琛号" definition = light_cruiser equipment = { ship_hull_cruiser_coastal_defense_ship = { amount = 1 owner = CHI creator = CHI version_name = "Hai Yung Class" } } }
+			ship = { name = "Laiyuan / 来远号" definition = heavy_cruiser equipment = { ship_hull_cruiser_coastal_defense_ship = { amount = 1 owner = CHI creator = CHI version_name = "Chao Ho Class" } } }
+			ship = { name = "Jingyuan / 经远号" definition = heavy_cruiser equipment = { ship_hull_cruiser_coastal_defense_ship = { amount = 1 owner = CHI creator = CHI version_name = "Chao Ho Class" } } }
+			ship = { name = "Zhiyuan / 致远号" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = CHI creator = CHI version_name = "Ninghai Class" } } }
+			ship = { name = "Jingyuan / 靖远号" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = CHI creator = CHI version_name = "Ninghai Class" } } }
+			ship = { name = "Jiyuan / 济远号" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = CHI creator = CHI version_name = "Ninghai Class" } } }
+			ship = { name = "Pingyuan / 平远号" definition = heavy_cruiser equipment = { ship_hull_cruiser_coastal_defense_ship = { amount = 1 owner = DEN creator = DEN version_name = "Herluf Trolle Class" } } }
+			ship = { name = "Chaoyong / 超勇号" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = URG creator = URG version_name = "Uruguay Class" } } }
+			ship = { name = "Yangwei / 扬威号" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = URG creator = URG version_name = "Uruguay Class" } } }
+			ship = { name = "Zhendong / 镇东号" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = MEX creator = MEX version_name = "Durango Class" } } }
+			ship = { name = "Zhenxi / 镇西号" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = MEX creator = MEX version_name = "Durango Class" } } }
+			ship = { name = "Zhennan / 镇南号" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = MEX creator = MEX version_name = "Durango Class" } } }
+			ship = { name = "Zhenbei / 镇北号" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = MEX creator = MEX version_name = "Durango Class" } } }
+			ship = { name = "Zhenzhong / 镇中号" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = MEX creator = MEX version_name = "Durango Class" } } }
+			ship = { name = "Zhenbian / 镇边号" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = MEX creator = MEX version_name = "Durango Class" } } }
+		}
+		task_force = {
+			name = "Beiyang Torpedo Flotilla / 北洋水师鱼雷舰队"
+			location = 7014 # Shanghai
+			ship = { name = "Zuo No. 1 / 左一" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA creator = SIA version_name = "CMB Class" } } }
+			ship = { name = "Zuo No. 2 / 左二" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA creator = SIA version_name = "CMB Class" } } }
+			ship = { name = "Zuo No. 3 / 左三" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA creator = SIA version_name = "CMB Class" } } }
+			ship = { name = "You No. 1 / 右一" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA creator = SIA version_name = "CMB Class" } } }
+			ship = { name = "You No. 2 / 右二" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA creator = SIA version_name = "CMB Class" } } }
+			ship = { name = "You No. 3 / 右三" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA creator = SIA version_name = "CMB Class" } } }
+			ship = { name = "Fulong / 福龙" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA creator = SIA version_name = "CMB Class" } } }
+			ship = { name = "No. 1 / 一号" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA creator = SIA version_name = "CMB Class" } } }
+			ship = { name = "No. 2 / 二号" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA creator = SIA version_name = "CMB Class" } } }
+			ship = { name = "No. 3 / 三号" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA creator = SIA version_name = "CMB Class" } } }
+			ship = { name = "No. 4 / 四号" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA creator = SIA version_name = "CMB Class" } } }
+			ship = { name = "Ding No. 1 / 定一" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA creator = SIA version_name = "CMB Class" } } }
+			ship = { name = "Ding No. 2 / 定二" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA creator = SIA version_name = "CMB Class" } } }
+			ship = { name = "Zhen No. 1 / 镇一" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA creator = SIA version_name = "CMB Class" } } }
+			ship = { name = "Zhen No. 2 / 镇二" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA creator = SIA version_name = "CMB Class" } } }
+			ship = { name = "Hanlei / 捍雷" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA creator = SIA version_name = "CMB Class" } } }
+		}
+	}
+}

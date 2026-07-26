@@ -1,0 +1,171 @@
+
+PRC_peoples_navy_category = {
+	PRC_establish_peoples_navy = {
+		icon = GFX_decision_generic_naval
+		cost = 0
+		fire_only_once = yes
+
+		allowed = {
+			tag = PRC
+			has_dlc = "Man the Guns"
+		}
+
+		visible = {
+			tag = PRC
+			is_ai = no
+			has_dlc = "Man the Guns"
+			NOT = { has_country_flag = PRC_peoples_navy_received }
+		}
+
+		available = {
+			tag = PRC
+			is_ai = no
+			has_dlc = "Man the Guns"
+			controls_state = 613
+			NOT = { has_country_flag = PRC_peoples_navy_received }
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = PRC_establish_peoples_navy_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_light } }
+					set_technology = { early_ship_hull_light = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_ship_hull_light } }
+					set_technology = { basic_ship_hull_light = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_ship_hull_light } }
+					set_technology = { improved_ship_hull_light = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = advanced_ship_hull_light } }
+					set_technology = { advanced_ship_hull_light = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_light_battery } }
+					set_technology = { basic_light_battery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_light_battery } }
+					set_technology = { improved_light_battery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = advanced_light_battery } }
+					set_technology = { advanced_light_battery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_torpedo } }
+					set_technology = { basic_torpedo = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_ship_torpedo_launcher } }
+					set_technology = { improved_ship_torpedo_launcher = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = advanced_ship_torpedo_launcher } }
+					set_technology = { advanced_ship_torpedo_launcher = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = modern_ship_torpedo_launcher } }
+					set_technology = { modern_ship_torpedo_launcher = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_depth_charges } }
+					set_technology = { basic_depth_charges = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_depth_charges } }
+					set_technology = { improved_depth_charges = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = advanced_depth_charges } }
+					set_technology = { advanced_depth_charges = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = modern_depth_charges } }
+					set_technology = { modern_depth_charges = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = sonar } }
+					set_technology = { sonar = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_sonar } }
+					set_technology = { improved_sonar = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = advanced_sonar } }
+					set_technology = { advanced_sonar = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = modern_sonar } }
+					set_technology = { modern_sonar = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = electronic_mechanical_engineering } }
+					set_technology = { electronic_mechanical_engineering = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_fire_control_system } }
+					set_technology = { basic_fire_control_system = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_fire_control_system } }
+					set_technology = { improved_fire_control_system = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = advanced_fire_control_system } }
+					set_technology = { advanced_fire_control_system = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = fire_control_methods_1 } }
+					set_technology = { fire_control_methods_1 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = fire_control_methods_2 } }
+					set_technology = { fire_control_methods_2 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = fire_control_methods_3 } }
+					set_technology = { fire_control_methods_3 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = gw_artillery } }
+					set_technology = { gw_artillery = 1 }
+				}
+
+				# Create the advanced destroyer variant directly for PRC.
+				# This avoids unlocking technology or creating variants for any other country.
+				create_equipment_variant = {
+					name = "Anshan Class"
+					type = ship_hull_light_4
+					parent_version = 0
+					allow_without_tech = yes
+					modules = {
+						fixed_ship_battery_slot = ship_light_battery_4
+						fixed_ship_anti_air_slot = ship_anti_air_1
+						fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+						fixed_ship_radar_slot = ship_sonar_4
+						fixed_ship_engine_slot = light_ship_engine_4
+						fixed_ship_torpedo_slot = ship_torpedo_4
+						front_1_custom_slot = ship_light_battery_4
+						mid_1_custom_slot = ship_torpedo_4
+						mid_2_custom_slot = ship_anti_air_1
+						rear_1_custom_slot = ship_depth_charge_4
+					}
+				}
+
+				load_oob = "PRC_peoples_navy_foundation_naval_mtg"
+				set_country_flag = PRC_peoples_navy_received
+				country_event = { id = prc_peoples_navy.1 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

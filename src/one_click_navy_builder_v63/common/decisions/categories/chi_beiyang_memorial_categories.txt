@@ -1,0 +1,13 @@
+CHI_beiyang_memorial_category = {
+	icon = GFX_decision_category_naval_treaty
+	allowed = {
+		tag = CHI
+		has_dlc = "Man the Guns"
+	}
+	visible = {
+		tag = CHI
+		is_ai = no
+		has_dlc = "Man the Guns"
+		NOT = { has_country_flag = CHI_beiyang_memorial_received }
+	}
+}

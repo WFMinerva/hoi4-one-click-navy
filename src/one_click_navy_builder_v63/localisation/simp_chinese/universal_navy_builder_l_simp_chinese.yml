@@ -1,0 +1,13 @@
+﻿l_simp_chinese:
+ universal_navy_builder_category: "全国家通用海军建设"
+ universal_navy_builder_category_desc: "为玩家控制的任意国家提供可重复执行的舰队建设决议，不会取代或限制原有国家专属海军决议。"
+ OCNB_build_british_destroyers: "一键建造英国先进驱逐舰"
+ OCNB_build_british_destroyers_desc: "立即获得一批以英国先进驱逐舰设计为基础、装备现代化两用炮、鱼雷、声呐、防空与反潜系统的舰艇。本决议消耗0政治点，可重复执行，AI不可使用。"
+ OCNB_build_british_destroyers_tt: "立即获得§Y10艘英国风格先进驱逐舰§!。\n首次执行时，执行国在自己名下创建固定的§YOCNB Battle Class§!预设，并仅补齐执行国自身所需科技。\n固定港口交付路径的每一批舰艇均在§Y朴茨茅斯（9458）§!生成，并使用独立舰名；英国不会获得科技或舰型。"
+ OCNB_has_controlled_port_tt: "控制至少一个拥有§Y海军基地§!的地区"
+ OCNB_build_italian_light_cruisers: "一键建造意大利先进轻巡洋舰"
+ OCNB_build_italian_light_cruisers_desc: "立即获得一批采用意大利先进设计思路、装备顶级模块的1944年型轻巡洋舰。本决议消耗0政治点，可重复执行，AI不可使用。"
+ OCNB_build_italian_light_cruisers_tt: "立即获得§Y10艘意大利风格先进轻巡洋舰§!。\n首次执行时，执行国在自己名下创建固定的§YOCNB Italian Advanced Light Cruiser§!预设，并仅补齐执行国自身所需科技。\n固定港口交付路径的每一批舰艇均在§Y拉斯佩齐亚（6973）§!生成，并使用独立舰名；意大利不会获得科技或舰型。"
+ OCNB_build_german_submarines: "一键建造德国XXI型先进潜艇"
+ OCNB_build_german_submarines_desc: "立即获得一批以德国XXI型为基础、采用1944年舰体并装备顶级鱼雷、引擎与通气管的先进潜艇。本决议消耗0政治点，可重复执行，AI不可使用。"
+ OCNB_build_german_submarines_tt: "立即获得§Y10艘德国XXI型风格先进潜艇§!。\n首次执行时，执行国在自己名下创建固定的§YOCNB Type XXI Class§!预设，并仅补齐执行国自身所需科技。\n固定港口交付路径的每一批舰艇均在§Y基尔（6389）§!生成，并使用独立舰名；德国不会获得科技或舰型。"

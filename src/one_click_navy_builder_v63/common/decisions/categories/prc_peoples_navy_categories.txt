@@ -1,0 +1,14 @@
+
+PRC_peoples_navy_category = {
+	icon = GFX_decision_category_naval_treaty
+	allowed = {
+		tag = PRC
+		has_dlc = "Man the Guns"
+	}
+	visible = {
+		tag = PRC
+		is_ai = no
+		has_dlc = "Man the Guns"
+		NOT = { has_country_flag = PRC_peoples_navy_received }
+	}
+}

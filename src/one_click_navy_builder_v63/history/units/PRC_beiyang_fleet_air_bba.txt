@@ -1,0 +1,15 @@
+# Full BM-2 carrier naval bomber groups for the four newly created carriers.
+air_wings = {
+	"CNS Zhongshan" = {
+		cv_small_plane_naval_bomber_airframe_0 = { owner = "USA" amount = 60 version_name = "BM-2" }
+	}
+	"CNS Huangpu" = {
+		cv_small_plane_naval_bomber_airframe_0 = { owner = "USA" amount = 60 version_name = "BM-2" }
+	}
+	"CNS Fuxing" = {
+		cv_small_plane_naval_bomber_airframe_0 = { owner = "USA" amount = 60 version_name = "BM-2" }
+	}
+	"CNS Beiyang" = {
+		cv_small_plane_naval_bomber_airframe_0 = { owner = "USA" amount = 60 version_name = "BM-2" }
+	}
+}

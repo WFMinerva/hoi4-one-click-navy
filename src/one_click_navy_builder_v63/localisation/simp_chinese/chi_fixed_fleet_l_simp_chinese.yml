@@ -1,0 +1,9 @@
+﻿l_simp_chinese:
+ CHI_fixed_fleet_category: "北洋水师重建计划"
+ CHI_fixed_fleet_category_desc: "以海外筹款购置现代舰艇，重建中华民国的海上主力。"
+ CHI_receive_fixed_fleet: "重建北洋水师"
+ CHI_receive_fixed_fleet_desc: "动用孙中山先生昔年在海外募集的革命捐款，从欧美各国购置现代舰艇，在上海组建一支航空母舰主力舰队。该决议每局只能执行一次，AI不可使用。"
+ CHI_receive_fixed_fleet_tt: "将在§Y上海§!组建§Y1个舰队§!和§Y1个特遣舰队§!：\n§Y4§!艘约克城级航空母舰\n§Y4§!艘维托里奥·维内托级战列舰\n§Y16§!艘布鲁克林级轻巡洋舰\n§Y32§!艘法拉格特级驱逐舰\n每艘航母满载§Y60架BM-2舰载海军轰炸机§!，共§Y240架§!。\n同时补齐相关舰体与舰载机科技。"
+ chi_fixed_fleet_decision.1.t: "中华民国重建北洋水师"
+ chi_fixed_fleet_decision.1.d: "孙中山先生昔年奔走海外所募集的革命捐款，如今终于有了新的用途。经与欧美各国达成采购协议，一支由航空母舰、战列舰、巡洋舰和驱逐舰组成的新舰队已驶抵上海。国民政府宣布重建北洋水师，以维护国家海权。"
+ chi_fixed_fleet_decision.1.a: "领土完整不容侵犯！"

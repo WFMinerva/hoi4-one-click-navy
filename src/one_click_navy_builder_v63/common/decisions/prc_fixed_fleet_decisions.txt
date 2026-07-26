@@ -1,0 +1,88 @@
+
+PRC_fixed_fleet_category = {
+	PRC_receive_fixed_fleet = {
+		icon = GFX_decision_generic_naval
+		cost = 0
+		fire_only_once = yes
+
+		allowed = {
+			tag = PRC
+			has_dlc = "Man the Guns"
+		}
+
+		visible = {
+			tag = PRC
+			is_ai = no
+			has_dlc = "Man the Guns"
+			NOT = { has_country_flag = PRC_fixed_fleet_received }
+		}
+
+		available = {
+			tag = PRC
+			is_ai = no
+			has_dlc = "Man the Guns"
+			controls_state = 613
+			NOT = { has_country_flag = PRC_fixed_fleet_received }
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = PRC_receive_fixed_fleet_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_light } }
+					set_technology = { early_ship_hull_light = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_ship_hull_cruiser } }
+					set_technology = { basic_ship_hull_cruiser = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_ship_hull_heavy } }
+					set_technology = { basic_ship_hull_heavy = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_carrier } }
+					set_technology = { early_ship_hull_carrier = 1 }
+				}
+
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					if = {
+						limit = { NOT = { has_tech = iw_small_airframe } }
+						set_technology = { iw_small_airframe = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = engines_1 } }
+						set_technology = { engines_1 = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = air_torpedoe_1 } }
+						set_technology = { air_torpedoe_1 = 1 }
+					}
+				}
+				else = {
+					if = {
+						limit = { NOT = { has_tech = cv_naval_bomber1 } }
+						set_technology = { cv_naval_bomber1 = 1 }
+					}
+				}
+
+				load_oob = "PRC_beiyang_fleet_naval_mtg"
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					load_oob = "PRC_beiyang_fleet_air_bba"
+				}
+				else = {
+					load_oob = "PRC_beiyang_fleet_air_legacy"
+				}
+
+				set_country_flag = PRC_fixed_fleet_received
+				country_event = { id = prc_fixed_fleet.1 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

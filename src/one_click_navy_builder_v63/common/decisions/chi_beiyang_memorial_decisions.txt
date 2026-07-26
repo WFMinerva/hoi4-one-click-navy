@@ -1,0 +1,161 @@
+CHI_beiyang_memorial_category = {
+	CHI_rebuild_beiyang_memorial_fleet = {
+		icon = GFX_decision_generic_naval
+		cost = 0
+		fire_only_once = yes
+
+		allowed = {
+			tag = CHI
+			has_dlc = "Man the Guns"
+		}
+
+		visible = {
+			tag = CHI
+			is_ai = no
+			has_dlc = "Man the Guns"
+			NOT = { has_country_flag = CHI_beiyang_memorial_received }
+		}
+
+		available = {
+			tag = CHI
+			is_ai = no
+			has_dlc = "Man the Guns"
+			NOT = { has_country_flag = CHI_beiyang_memorial_received }
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = CHI_rebuild_beiyang_memorial_fleet_tt
+			hidden_effect = {
+				# Hull technologies required by the historical analogue designs.
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_light } }
+					set_technology = { early_ship_hull_light = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_cruiser } }
+					set_technology = { early_ship_hull_cruiser = 1 }
+				}
+
+				# One fleet with a 21-ship main task force and a 16-boat torpedo task force.
+				load_oob = "CHI_beiyang_memorial_fleet_naval_mtg"
+
+				# Twelve core officers of the Beiyang Fleet.
+				create_navy_leader = {
+					name = CHI_beiyang_ding_ruchang
+					skill = 3
+					traits = { fleet_protector }
+					attack_skill = 2
+					defense_skill = 3
+					maneuvering_skill = 2
+					coordination_skill = 4
+				}
+				create_navy_leader = {
+					name = CHI_beiyang_liu_buchan
+					skill = 3
+					traits = { gunnery_expert }
+					attack_skill = 3
+					defense_skill = 3
+					maneuvering_skill = 2
+					coordination_skill = 3
+				}
+				create_navy_leader = {
+					name = CHI_beiyang_lin_taizeng
+					skill = 3
+					traits = { ironside }
+					attack_skill = 2
+					defense_skill = 3
+					maneuvering_skill = 2
+					coordination_skill = 3
+				}
+				create_navy_leader = {
+					name = CHI_beiyang_deng_shichang
+					skill = 3
+					traits = { bold }
+					attack_skill = 4
+					defense_skill = 2
+					maneuvering_skill = 3
+					coordination_skill = 2
+				}
+				create_navy_leader = {
+					name = CHI_beiyang_ye_zugui
+					skill = 2
+					traits = { spotter }
+					attack_skill = 2
+					defense_skill = 2
+					maneuvering_skill = 3
+					coordination_skill = 3
+				}
+				create_navy_leader = {
+					name = CHI_beiyang_fang_boqian
+					skill = 1
+					traits = { }
+					attack_skill = 1
+					defense_skill = 2
+					maneuvering_skill = 3
+					coordination_skill = 1
+				}
+				create_navy_leader = {
+					name = CHI_beiyang_lin_yongsheng
+					skill = 2
+					traits = { bold }
+					attack_skill = 3
+					defense_skill = 2
+					maneuvering_skill = 2
+					coordination_skill = 2
+				}
+				create_navy_leader = {
+					name = CHI_beiyang_qiu_baoren
+					skill = 2
+					traits = { ironside }
+					attack_skill = 2
+					defense_skill = 3
+					maneuvering_skill = 2
+					coordination_skill = 2
+				}
+				create_navy_leader = {
+					name = CHI_beiyang_huang_jianxun
+					skill = 2
+					traits = { bold }
+					attack_skill = 3
+					defense_skill = 1
+					maneuvering_skill = 2
+					coordination_skill = 2
+				}
+				create_navy_leader = {
+					name = CHI_beiyang_lin_luzhong
+					skill = 2
+					traits = { navy_career_officer }
+					attack_skill = 3
+					defense_skill = 1
+					maneuvering_skill = 2
+					coordination_skill = 2
+				}
+				create_navy_leader = {
+					name = CHI_beiyang_yang_yonglin
+					skill = 3
+					traits = { gunnery_expert }
+					attack_skill = 3
+					defense_skill = 3
+					maneuvering_skill = 2
+					coordination_skill = 3
+				}
+				create_navy_leader = {
+					name = CHI_beiyang_sa_zhenbing
+					skill = 3
+					traits = { navy_career_officer }
+					attack_skill = 2
+					defense_skill = 3
+					maneuvering_skill = 3
+					coordination_skill = 4
+				}
+
+				set_country_flag = CHI_beiyang_memorial_received
+				country_event = { id = chi_beiyang_memorial.1 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

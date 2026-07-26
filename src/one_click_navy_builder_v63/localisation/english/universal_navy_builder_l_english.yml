@@ -1,0 +1,13 @@
+﻿l_english:
+ universal_navy_builder_category: "Universal Navy Construction"
+ universal_navy_builder_category_desc: "Provides repeatable fleet-construction decisions for any player-controlled country without replacing or restricting existing country-specific naval decisions."
+ OCNB_build_british_destroyers: "Build Advanced British Destroyers"
+ OCNB_build_british_destroyers_desc: "Immediately construct a group of advanced destroyers based on British design principles and equipped with modern dual-purpose guns, torpedoes, sonar, anti-aircraft weapons, and anti-submarine systems. This decision costs 0 Political Power, may be repeated, and is unavailable to the AI."
+ OCNB_build_british_destroyers_tt: "Immediately receive §Y10 advanced British-style destroyers§!.\nOn first use, the executing country creates and owns its own fixed §YOCNB Battle Class§! variant and receives only the required technologies.\nEvery fixed-port delivery batch is created at §YPortsmouth (9458)§! with a separate set of ship names; Britain receives no technology or variant."
+ OCNB_has_controlled_port_tt: "Control at least one state with a §Ynaval base§!"
+ OCNB_build_italian_light_cruisers: "Build Advanced Italian Light Cruisers"
+ OCNB_build_italian_light_cruisers_desc: "Immediately obtain a group of 1944 light cruisers based on advanced Italian design principles and fitted with top-tier modules. The decision costs 0 Political Power, is repeatable, and cannot be used by the AI."
+ OCNB_build_italian_light_cruisers_tt: "Immediately receive §Y10 advanced Italian-style light cruisers§!.\nOn first use, the executing country creates and owns the fixed §YOCNB Italian Advanced Light Cruiser§! design and receives only the required technologies.\nEvery fixed-port delivery batch is created at §YLa Spezia (6973)§! with a separate set of ship names; Italy receives no technology or design."
+ OCNB_build_german_submarines: "Build Advanced German Type XXI Submarines"
+ OCNB_build_german_submarines_desc: "Immediately obtain a group of advanced submarines based on the German Type XXI, using the 1944 hull with top-tier torpedoes, engines, and snorkels. The decision costs 0 Political Power, is repeatable, and cannot be used by the AI."
+ OCNB_build_german_submarines_tt: "Immediately receive §Y10 advanced German Type XXI-style submarines§!.\nOn first use, the executing country creates and owns the fixed §YOCNB Type XXI Class§! design and receives only the required technologies.\nEvery fixed-port delivery batch is created at §YKiel (6389)§! with a separate set of ship names; Germany receives no technology or design."

@@ -1,0 +1,18 @@
+﻿
+# Loaded by the PRC "Establish the People's Navy" decision.
+# One fleet and one task force at Shanghai (province 7014).
+
+units = {
+	fleet = {
+		name = "People's Liberation Army Navy / 中国人民解放军海军"
+		naval_base = 7014
+		task_force = {
+			name = "People's Liberation Army Navy / 中国人民解放军海军"
+			location = 7014
+			ship = { name = "Anshan / 鞍山" definition = destroyer equipment = { ship_hull_light_4 = { amount = 1 owner = PRC creator = PRC version_name = "Anshan Class" } } }
+			ship = { name = "Fushun / 抚顺" definition = destroyer equipment = { ship_hull_light_4 = { amount = 1 owner = PRC creator = PRC version_name = "Anshan Class" } } }
+			ship = { name = "Changchun / 长春" definition = destroyer equipment = { ship_hull_light_4 = { amount = 1 owner = PRC creator = PRC version_name = "Anshan Class" } } }
+			ship = { name = "Taiyuan / 太原" definition = destroyer equipment = { ship_hull_light_4 = { amount = 1 owner = PRC creator = PRC version_name = "Anshan Class" } } }
+		}
+	}
+}

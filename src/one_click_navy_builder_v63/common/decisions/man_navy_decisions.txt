@@ -1,0 +1,160 @@
+
+MAN_navy_category = {
+	MAN_establish_imperial_navy = {
+		icon = GFX_decision_generic_naval
+		cost = 0
+		fire_only_once = yes
+
+		allowed = {
+			tag = MAN
+			has_dlc = "Man the Guns"
+		}
+
+		visible = {
+			tag = MAN
+			is_ai = no
+			has_dlc = "Man the Guns"
+			NOT = { has_country_flag = MAN_japanese_half_fleet_received }
+		}
+
+		available = {
+			tag = MAN
+			is_ai = no
+			has_dlc = "Man the Guns"
+			controls_state = 716
+			NOT = { has_country_flag = MAN_japanese_half_fleet_received }
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = MAN_establish_imperial_navy_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_light } }
+					set_technology = { early_ship_hull_light = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_ship_hull_light } }
+					set_technology = { basic_ship_hull_light = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_cruiser } }
+					set_technology = { early_ship_hull_cruiser = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_ship_hull_cruiser } }
+					set_technology = { basic_ship_hull_cruiser = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_heavy } }
+					set_technology = { early_ship_hull_heavy = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_ship_hull_heavy } }
+					set_technology = { basic_ship_hull_heavy = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_carrier } }
+					set_technology = { early_ship_hull_carrier = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_ship_hull_carrier } }
+					set_technology = { basic_ship_hull_carrier = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_light_battery } }
+					set_technology = { basic_light_battery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_heavy_battery } }
+					set_technology = { basic_heavy_battery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_torpedo } }
+					set_technology = { basic_torpedo = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_depth_charges } }
+					set_technology = { basic_depth_charges = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = sonar } }
+					set_technology = { sonar = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = electronic_mechanical_engineering } }
+					set_technology = { electronic_mechanical_engineering = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_fire_control_system } }
+					set_technology = { basic_fire_control_system = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = fire_control_methods_1 } }
+					set_technology = { fire_control_methods_1 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = gw_artillery } }
+					set_technology = { gw_artillery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = interwar_antiair } }
+					set_technology = { interwar_antiair = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_cruiser_armor_scheme } }
+					set_technology = { basic_cruiser_armor_scheme = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_heavy_armor_scheme } }
+					set_technology = { basic_heavy_armor_scheme = 1 }
+				}
+
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					if = {
+						limit = { NOT = { has_tech = iw_small_airframe } }
+						set_technology = { iw_small_airframe = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = engines_1 } }
+						set_technology = { engines_1 = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = air_torpedoe_1 } }
+						set_technology = { air_torpedoe_1 = 1 }
+					}
+				}
+				else = {
+					if = {
+						limit = { NOT = { has_tech = cv_fighter1 } }
+						set_technology = { cv_fighter1 = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = cv_CAS1 } }
+						set_technology = { cv_CAS1 = 1 }
+					}
+					if = {
+						limit = { NOT = { has_tech = cv_naval_bomber1 } }
+						set_technology = { cv_naval_bomber1 = 1 }
+					}
+				}
+
+				load_oob = "MAN_japanese_half_fleet_naval_mtg"
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					load_oob = "MAN_japanese_half_fleet_air_bba"
+				}
+				else = {
+					load_oob = "MAN_japanese_half_fleet_air_legacy"
+				}
+
+				set_country_flag = MAN_japanese_half_fleet_received
+				country_event = { id = man_navy.1 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

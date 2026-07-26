@@ -1,0 +1,14 @@
+
+add_namespace = prc_fixed_fleet
+
+country_event = {
+	id = prc_fixed_fleet.1
+	title = prc_fixed_fleet.1.t
+	desc = prc_fixed_fleet.1.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+
+	option = {
+		name = prc_fixed_fleet.1.a
+	}
+}

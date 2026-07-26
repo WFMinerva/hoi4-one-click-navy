@@ -1,0 +1,13 @@
+add_namespace = chi_fixed_fleet_decision
+
+country_event = {
+	id = chi_fixed_fleet_decision.1
+	title = chi_fixed_fleet_decision.1.t
+	desc = chi_fixed_fleet_decision.1.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+
+	option = {
+		name = chi_fixed_fleet_decision.1.a
+	}
+}

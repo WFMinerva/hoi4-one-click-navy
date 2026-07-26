@@ -1,0 +1,8 @@
+# Preserve the imported release payload exactly as shipped.
+src/** -text
+
+# Keep repository documentation predictable across platforms.
+*.md text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+

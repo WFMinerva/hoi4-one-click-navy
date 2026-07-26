@@ -1,0 +1,14 @@
+
+MAN_navy_category = {
+	icon = GFX_decision_category_naval_treaty
+	allowed = {
+		tag = MAN
+		has_dlc = "Man the Guns"
+	}
+	visible = {
+		tag = MAN
+		is_ai = no
+		has_dlc = "Man the Guns"
+		NOT = { has_country_flag = MAN_japanese_half_fleet_received }
+	}
+}

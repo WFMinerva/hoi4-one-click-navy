@@ -1,0 +1,69 @@
+# Loaded by the CHI Beiyang Fleet decision.
+# Requires Man the Guns. One fleet and one task force at Shanghai (province 7014).
+
+units = {
+	fleet = {
+		name = "Beiyang Fleet"
+		naval_base = 7014 # Shanghai
+		task_force = {
+			name = "Beiyang Main Task Force"
+			location = 7014 # Shanghai
+			ship = { name = "CNS Zhongshan" definition = carrier equipment = { ship_hull_carrier_1 = { amount = 1 owner = USA creator = USA version_name = "Yorktown Class" } } }
+			ship = { name = "CNS Huangpu" definition = carrier equipment = { ship_hull_carrier_1 = { amount = 1 owner = USA creator = USA version_name = "Yorktown Class" } } }
+			ship = { name = "CNS Fuxing" definition = carrier equipment = { ship_hull_carrier_1 = { amount = 1 owner = USA creator = USA version_name = "Yorktown Class" } } }
+			ship = { name = "CNS Beiyang" definition = carrier equipment = { ship_hull_carrier_1 = { amount = 1 owner = USA creator = USA version_name = "Yorktown Class" } } }
+			ship = { name = "CNS Dingyuan" definition = battleship equipment = { ship_hull_heavy_2 = { amount = 1 owner = ITA creator = ITA version_name = "Littorio Class" } } }
+			ship = { name = "CNS Zhenyuan" definition = battleship equipment = { ship_hull_heavy_2 = { amount = 1 owner = ITA creator = ITA version_name = "Littorio Class" } } }
+			ship = { name = "CNS Jingyuan" definition = battleship equipment = { ship_hull_heavy_2 = { amount = 1 owner = ITA creator = ITA version_name = "Littorio Class" } } }
+			ship = { name = "CNS Laiyuan" definition = battleship equipment = { ship_hull_heavy_2 = { amount = 1 owner = ITA creator = ITA version_name = "Littorio Class" } } }
+			ship = { name = "CNS Beiyang CL-01" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = USA creator = USA version_name = "Brooklyn Class" } } }
+			ship = { name = "CNS Beiyang CL-02" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = USA creator = USA version_name = "Brooklyn Class" } } }
+			ship = { name = "CNS Beiyang CL-03" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = USA creator = USA version_name = "Brooklyn Class" } } }
+			ship = { name = "CNS Beiyang CL-04" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = USA creator = USA version_name = "Brooklyn Class" } } }
+			ship = { name = "CNS Beiyang CL-05" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = USA creator = USA version_name = "Brooklyn Class" } } }
+			ship = { name = "CNS Beiyang CL-06" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = USA creator = USA version_name = "Brooklyn Class" } } }
+			ship = { name = "CNS Beiyang CL-07" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = USA creator = USA version_name = "Brooklyn Class" } } }
+			ship = { name = "CNS Beiyang CL-08" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = USA creator = USA version_name = "Brooklyn Class" } } }
+			ship = { name = "CNS Beiyang CL-09" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = USA creator = USA version_name = "Brooklyn Class" } } }
+			ship = { name = "CNS Beiyang CL-10" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = USA creator = USA version_name = "Brooklyn Class" } } }
+			ship = { name = "CNS Beiyang CL-11" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = USA creator = USA version_name = "Brooklyn Class" } } }
+			ship = { name = "CNS Beiyang CL-12" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = USA creator = USA version_name = "Brooklyn Class" } } }
+			ship = { name = "CNS Beiyang CL-13" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = USA creator = USA version_name = "Brooklyn Class" } } }
+			ship = { name = "CNS Beiyang CL-14" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = USA creator = USA version_name = "Brooklyn Class" } } }
+			ship = { name = "CNS Beiyang CL-15" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = USA creator = USA version_name = "Brooklyn Class" } } }
+			ship = { name = "CNS Beiyang CL-16" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = USA creator = USA version_name = "Brooklyn Class" } } }
+			ship = { name = "CNS Beiyang DD-01" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-02" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-03" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-04" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-05" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-06" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-07" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-08" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-09" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-10" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-11" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-12" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-13" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-14" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-15" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-16" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-17" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-18" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-19" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-20" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-21" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-22" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-23" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-24" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-25" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-26" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-27" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-28" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-29" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-30" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-31" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+			ship = { name = "CNS Beiyang DD-32" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = USA creator = USA version_name = "Farragut Class" } } }
+		}
+	}
+}

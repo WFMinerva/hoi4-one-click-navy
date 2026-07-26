@@ -1,0 +1,123 @@
+﻿# Loaded by the MAN navy decision.
+# One fleet and four task forces at Liaotung naval base (province 11764).
+# 97 surface ships: 2 CV, 3 BB, 2 BC, 7 CA, 10 CL, 73 DD. No submarines.
+
+units = {
+	fleet = {
+		name = "Manchukuo Combined Fleet / 满洲帝国联合舰队"
+		naval_base = 11764
+		task_force = {
+			name = "1st Main Force / 第一主力舰队"
+			location = 11764
+			ship = { name = "Nagato" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = JAP creator = JAP version_name = "Nagato Class" } } }
+			ship = { name = "Fuso" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = JAP creator = JAP version_name = "Fuso Class" } } }
+			ship = { name = "Yamashiro" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = JAP creator = JAP version_name = "Fuso Class" } } }
+			ship = { name = "Haruna" definition = battle_cruiser equipment = { ship_hull_heavy_1 = { amount = 1 owner = JAP creator = JAP version_name = "Kongo Class" } } }
+			ship = { name = "Kongo" definition = battle_cruiser equipment = { ship_hull_heavy_1 = { amount = 1 owner = JAP creator = JAP version_name = "Kongo Class" } } }
+			ship = { name = "Takao" definition = heavy_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP creator = JAP version_name = "Takao Class" } } }
+			ship = { name = "Chokai" definition = heavy_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP creator = JAP version_name = "Takao Class" } } }
+			ship = { name = "Maya" definition = heavy_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP creator = JAP version_name = "Takao Class" } } }
+			ship = { name = "Haguro" definition = heavy_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP creator = JAP version_name = "Myoko Class" } } }
+			ship = { name = "Nachi" definition = heavy_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP creator = JAP version_name = "Myoko Class" } } }
+			ship = { name = "Myoko" definition = heavy_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP creator = JAP version_name = "Myoko Class" } } }
+			ship = { name = "Ashigara" definition = heavy_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = JAP creator = JAP version_name = "Myoko Class" } } }
+			ship = { name = "Ariake" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Hatsuharu Class" } } }
+			ship = { name = "Yugure" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Hatsuharu Class" } } }
+			ship = { name = "Hatsuharu" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Hatsuharu Class" } } }
+			ship = { name = "Nenohi" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Hatsuharu Class" } } }
+			ship = { name = "Wakaba" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Hatsuharu Class" } } }
+			ship = { name = "Hatsushimo" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Hatsuharu Class" } } }
+			ship = { name = "Mutsuki" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+			ship = { name = "Kisaragi" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+			ship = { name = "Yayoi" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+			ship = { name = "Uzuki" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+		}
+		task_force = {
+			name = "1st Carrier Force / 第一航空舰队"
+			location = 11764
+			ship = { name = "Akagi" definition = carrier equipment = { ship_hull_carrier_conversion_bb = { amount = 1 owner = JAP creator = JAP version_name = "Akagi Class" } } }
+			ship = { name = "Kaga" definition = carrier equipment = { ship_hull_carrier_conversion_bb = { amount = 1 owner = JAP creator = JAP version_name = "Kaga Class" } } }
+			ship = { name = "Asakaze" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+			ship = { name = "Harukaze" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+			ship = { name = "Matsukaze" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+			ship = { name = "Hatakaze" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+			ship = { name = "Shiokaze" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Minekaze Class" } } }
+			ship = { name = "Yukaze" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Minekaze Class" } } }
+			ship = { name = "Tachikaze" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Minekaze Class" } } }
+			ship = { name = "Hokaze" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Minekaze Class" } } }
+			ship = { name = "Yugiri" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Fubuki Class" } } }
+			ship = { name = "Sagiri" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Fubuki Class" } } }
+			ship = { name = "Akatsuki" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Fubuki Class" } } }
+			ship = { name = "Hibiki" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Fubuki Class" } } }
+		}
+		task_force = {
+			name = "1st Cruiser Force / 第一巡洋舰队"
+			location = 11764
+			ship = { name = "Sendai" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP creator = JAP version_name = "Sendai Class" } } }
+			ship = { name = "Jintsu" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP creator = JAP version_name = "Sendai Class" } } }
+			ship = { name = "Nagara" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP creator = JAP version_name = "Kuma/Nagara Class" } } }
+			ship = { name = "Abukuma" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP creator = JAP version_name = "Kuma/Nagara Class" } } }
+			ship = { name = "Isuzu" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP creator = JAP version_name = "Kuma/Nagara Class" } } }
+			ship = { name = "Kiso" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP creator = JAP version_name = "Kuma/Nagara Class" } } }
+			ship = { name = "Naka" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP creator = JAP version_name = "Sendai Class" } } }
+			ship = { name = "Kinu" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP creator = JAP version_name = "Kuma/Nagara Class" } } }
+			ship = { name = "Natori" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP creator = JAP version_name = "Kuma/Nagara Class" } } }
+			ship = { name = "Yura" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = JAP creator = JAP version_name = "Kuma/Nagara Class" } } }
+			ship = { name = "Ikazuchi" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Fubuki Class" } } }
+			ship = { name = "Inazuma" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Fubuki Class" } } }
+			ship = { name = "Amagiri" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Fubuki Class" } } }
+			ship = { name = "Asagiri" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Fubuki Class" } } }
+			ship = { name = "Uranami" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Fubuki Class" } } }
+			ship = { name = "Ayanami" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Fubuki Class" } } }
+			ship = { name = "Shikinami" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Fubuki Class" } } }
+			ship = { name = "Fubuki" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Fubuki Class" } } }
+			ship = { name = "Shinonome" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Fubuki Class" } } }
+			ship = { name = "Isonami" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = JAP creator = JAP version_name = "Fubuki Class" } } }
+			ship = { name = "Asanagi" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+			ship = { name = "Yunagi" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+			ship = { name = "Satsuki" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+			ship = { name = "Minazuki" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+			ship = { name = "Fumizuki" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+			ship = { name = "Nagatsuki" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+		}
+		task_force = {
+			name = "1st Destroyer Flotilla / 第一驱逐舰队"
+			location = 11764
+			ship = { name = "Kikuzuki" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+			ship = { name = "Mikazuki" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+			ship = { name = "Mochizuki" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+			ship = { name = "Yuzuki" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Mutsuki Class" } } }
+			ship = { name = "Kaya" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Nashi" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Take" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Nire" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Kuri" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Kaki" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Tsuga" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Ashi" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Hishi" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Sumire" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Hasu" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Yomogi" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Tade" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Kiku" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Aoi" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Hagi" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Fuji" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Susuki" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Tsuta" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Yaeyama" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Sokuten Class" } } }
+			ship = { name = "Shirataka" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Sokuten Class" } } }
+			ship = { name = "Itsukushima" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Sokuten Class" } } }
+			ship = { name = "Kuretake" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Wakatake" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Sanae" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Fuyo" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Karukaya" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Asagao" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Momi Class" } } }
+			ship = { name = "Shimakaze" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Minekaze Class" } } }
+			ship = { name = "Nadakaze" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Minekaze Class" } } }
+			ship = { name = "Akikaze" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = JAP creator = JAP version_name = "Minekaze Class" } } }
+		}
+	}
+}
