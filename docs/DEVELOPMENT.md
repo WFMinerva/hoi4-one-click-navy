@@ -21,6 +21,20 @@ python tools/validate.py
 
 GitHub Actions 在每次 push 和 Pull Request 时运行同一检查。
 
+## 生成器等价性检查
+
+`data/oob_families.json`（schema_version 2）是三类通用舰艇家族的唯一数据源，同时驱动两个生成器：
+
+```powershell
+python tools/generate_oob.py; python tools/compare_oob.py
+python tools/generate_decisions.py; python tools/compare_decisions.py
+```
+
+- `generate_oob.py` 重建 768 个匈牙利固定港口批次 OOB，`compare_oob.py` 证明其与基线逐字节一致；
+- `generate_decisions.py` 重建 `universal_navy_builder_decisions.txt`（含 768 条交付分支），`compare_decisions.py` 比对其与基线的 SHA-256。
+
+两个生成器只写入 `tools/` 下的临时目录，不触碰 `src/`。其中 `tech_indent_shallow` 是冻结基线的英国家族历史怪癖开关（科技链缩进和遗留迁移块），不是通用功能，新家族不应使用。
+
 ## 基线清单
 
 `tests/baseline.sha256` 冻结 v6.3 正式源码。普通开发不得更新它。
