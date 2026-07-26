@@ -21,6 +21,17 @@
       "variant_created_flag": "OCNB_battle_class_variant_created_v2",
       "manpower": 4000,
       "fallback_owner_tag": "ENG",
+      "own_country": {
+        "tag": "ENG",
+        "preset_1936": {
+          "name": "E/F/G/H Class",
+          "hull": "ship_hull_light_2"
+        },
+        "preset_1939": {
+          "name": "J/K/N Class",
+          "hull": "ship_hull_light_3"
+        }
+      },
       "tech_indent_shallow": true,
       "techs": [
         "early_ship_hull_light",
@@ -85,6 +96,14 @@
       "variant_created_flag": "OCNB_italian_light_cruiser_variant_created",
       "manpower": 12000,
       "fallback_owner_tag": "ITA",
+      "own_country": {
+        "tag": "ITA",
+        "preset_1936": {
+          "name": "Duca degli Abruzzi Class",
+          "hull": "ship_hull_cruiser_2"
+        },
+        "preset_1939": null
+      },
       "tech_indent_shallow": false,
       "techs": [
         "early_ship_hull_cruiser",
@@ -144,6 +163,14 @@
       "variant_created_flag": "OCNB_german_submarine_variant_created",
       "manpower": 3000,
       "fallback_owner_tag": "GER",
+      "own_country": {
+        "tag": "GER",
+        "preset_1936": {
+          "name": "Type VII",
+          "hull": "ship_hull_submarine_2"
+        },
+        "preset_1939": null
+      },
       "tech_indent_shallow": false,
       "techs": [
         "early_ship_hull_submarine",

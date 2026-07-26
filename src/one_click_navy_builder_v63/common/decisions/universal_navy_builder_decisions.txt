@@ -1240,129 +1240,240 @@ universal_navy_builder_category = {
 					clr_country_flag = OCNB_british_destroyer_legacy_delivery_detected
 				}
 				else = {
-					ENG = {
-						create_ship = {
-							type = ship_hull_light_4
-							equipment_variant = "OCNB Battle Class"
-							creator = ROOT
-							name = "OCNB Battle 01"
+					if = {
+						limit = { tag = ENG }
+						if = {
+							limit = { date < 1939.1.1 }
+							create_ship = {
+								type = ship_hull_light_2
+								equipment_variant = "E/F/G/H Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_2
+								equipment_variant = "E/F/G/H Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_2
+								equipment_variant = "E/F/G/H Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_2
+								equipment_variant = "E/F/G/H Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_2
+								equipment_variant = "E/F/G/H Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_2
+								equipment_variant = "E/F/G/H Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_2
+								equipment_variant = "E/F/G/H Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_2
+								equipment_variant = "E/F/G/H Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_2
+								equipment_variant = "E/F/G/H Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_2
+								equipment_variant = "E/F/G/H Class"
+								creator = ROOT
+							}
 						}
-						create_ship = {
-							type = ship_hull_light_4
-							equipment_variant = "OCNB Battle Class"
-							creator = ROOT
-							name = "OCNB Battle 02"
+						else = {
+							create_ship = {
+								type = ship_hull_light_3
+								equipment_variant = "J/K/N Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_3
+								equipment_variant = "J/K/N Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_3
+								equipment_variant = "J/K/N Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_3
+								equipment_variant = "J/K/N Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_3
+								equipment_variant = "J/K/N Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_3
+								equipment_variant = "J/K/N Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_3
+								equipment_variant = "J/K/N Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_3
+								equipment_variant = "J/K/N Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_3
+								equipment_variant = "J/K/N Class"
+								creator = ROOT
+							}
+							create_ship = {
+								type = ship_hull_light_3
+								equipment_variant = "J/K/N Class"
+								creator = ROOT
+							}
 						}
-						create_ship = {
-							type = ship_hull_light_4
-							equipment_variant = "OCNB Battle Class"
-							creator = ROOT
-							name = "OCNB Battle 03"
-						}
-						create_ship = {
-							type = ship_hull_light_4
-							equipment_variant = "OCNB Battle Class"
-							creator = ROOT
-							name = "OCNB Battle 04"
-						}
-						create_ship = {
-							type = ship_hull_light_4
-							equipment_variant = "OCNB Battle Class"
-							creator = ROOT
-							name = "OCNB Battle 05"
-						}
-						create_ship = {
-							type = ship_hull_light_4
-							equipment_variant = "OCNB Battle Class"
-							creator = ROOT
-							name = "OCNB Battle 06"
-						}
-						create_ship = {
-							type = ship_hull_light_4
-							equipment_variant = "OCNB Battle Class"
-							creator = ROOT
-							name = "OCNB Battle 07"
-						}
-						create_ship = {
-							type = ship_hull_light_4
-							equipment_variant = "OCNB Battle Class"
-							creator = ROOT
-							name = "OCNB Battle 08"
-						}
-						create_ship = {
-							type = ship_hull_light_4
-							equipment_variant = "OCNB Battle Class"
-							creator = ROOT
-							name = "OCNB Battle 09"
-						}
-						create_ship = {
-							type = ship_hull_light_4
-							equipment_variant = "OCNB Battle Class"
-							creator = ROOT
-							name = "OCNB Battle 10"
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Battle 01"
-							type = destroyer
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Battle 02"
-							type = destroyer
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Battle 03"
-							type = destroyer
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Battle 04"
-							type = destroyer
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Battle 05"
-							type = destroyer
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Battle 06"
-							type = destroyer
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Battle 07"
-							type = destroyer
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Battle 08"
-							type = destroyer
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Battle 09"
-							type = destroyer
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Battle 10"
-							type = destroyer
-							target = ROOT
-							exclude_refitting = no
-						}
+						set_country_flag = OCNB_british_destroyer_delivery_initialized
 					}
-					set_country_flag = OCNB_british_destroyer_delivery_initialized
+					else = {
+						ENG = {
+							create_ship = {
+								type = ship_hull_light_4
+								equipment_variant = "OCNB Battle Class"
+								creator = ROOT
+								name = "OCNB Battle 01"
+							}
+							create_ship = {
+								type = ship_hull_light_4
+								equipment_variant = "OCNB Battle Class"
+								creator = ROOT
+								name = "OCNB Battle 02"
+							}
+							create_ship = {
+								type = ship_hull_light_4
+								equipment_variant = "OCNB Battle Class"
+								creator = ROOT
+								name = "OCNB Battle 03"
+							}
+							create_ship = {
+								type = ship_hull_light_4
+								equipment_variant = "OCNB Battle Class"
+								creator = ROOT
+								name = "OCNB Battle 04"
+							}
+							create_ship = {
+								type = ship_hull_light_4
+								equipment_variant = "OCNB Battle Class"
+								creator = ROOT
+								name = "OCNB Battle 05"
+							}
+							create_ship = {
+								type = ship_hull_light_4
+								equipment_variant = "OCNB Battle Class"
+								creator = ROOT
+								name = "OCNB Battle 06"
+							}
+							create_ship = {
+								type = ship_hull_light_4
+								equipment_variant = "OCNB Battle Class"
+								creator = ROOT
+								name = "OCNB Battle 07"
+							}
+							create_ship = {
+								type = ship_hull_light_4
+								equipment_variant = "OCNB Battle Class"
+								creator = ROOT
+								name = "OCNB Battle 08"
+							}
+							create_ship = {
+								type = ship_hull_light_4
+								equipment_variant = "OCNB Battle Class"
+								creator = ROOT
+								name = "OCNB Battle 09"
+							}
+							create_ship = {
+								type = ship_hull_light_4
+								equipment_variant = "OCNB Battle Class"
+								creator = ROOT
+								name = "OCNB Battle 10"
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Battle 01"
+								type = destroyer
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Battle 02"
+								type = destroyer
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Battle 03"
+								type = destroyer
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Battle 04"
+								type = destroyer
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Battle 05"
+								type = destroyer
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Battle 06"
+								type = destroyer
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Battle 07"
+								type = destroyer
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Battle 08"
+								type = destroyer
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Battle 09"
+								type = destroyer
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Battle 10"
+								type = destroyer
+								target = ROOT
+								exclude_refitting = no
+							}
+						}
+						set_country_flag = OCNB_british_destroyer_delivery_initialized
+					}
 				}
 
 			}
@@ -2576,129 +2687,185 @@ universal_navy_builder_category = {
 					set_country_flag = OCNB_italian_light_cruiser_delivery_initialized
 				}
 				else = {
-					ITA = {
+					if = {
+						limit = { tag = ITA }
 						create_ship = {
-							type = ship_hull_cruiser_4
-							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							type = ship_hull_cruiser_2
+							equipment_variant = "Duca degli Abruzzi Class"
 							creator = ROOT
-							name = "OCNB Italian CL 01"
-						}
-						create_ship = {
-							type = ship_hull_cruiser_4
-							equipment_variant = "OCNB Italian Advanced Light Cruiser"
-							creator = ROOT
-							name = "OCNB Italian CL 02"
 						}
 						create_ship = {
-							type = ship_hull_cruiser_4
-							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							type = ship_hull_cruiser_2
+							equipment_variant = "Duca degli Abruzzi Class"
 							creator = ROOT
-							name = "OCNB Italian CL 03"
 						}
 						create_ship = {
-							type = ship_hull_cruiser_4
-							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							type = ship_hull_cruiser_2
+							equipment_variant = "Duca degli Abruzzi Class"
 							creator = ROOT
-							name = "OCNB Italian CL 04"
 						}
 						create_ship = {
-							type = ship_hull_cruiser_4
-							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							type = ship_hull_cruiser_2
+							equipment_variant = "Duca degli Abruzzi Class"
 							creator = ROOT
-							name = "OCNB Italian CL 05"
 						}
 						create_ship = {
-							type = ship_hull_cruiser_4
-							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							type = ship_hull_cruiser_2
+							equipment_variant = "Duca degli Abruzzi Class"
 							creator = ROOT
-							name = "OCNB Italian CL 06"
 						}
 						create_ship = {
-							type = ship_hull_cruiser_4
-							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							type = ship_hull_cruiser_2
+							equipment_variant = "Duca degli Abruzzi Class"
 							creator = ROOT
-							name = "OCNB Italian CL 07"
 						}
 						create_ship = {
-							type = ship_hull_cruiser_4
-							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							type = ship_hull_cruiser_2
+							equipment_variant = "Duca degli Abruzzi Class"
 							creator = ROOT
-							name = "OCNB Italian CL 08"
 						}
 						create_ship = {
-							type = ship_hull_cruiser_4
-							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							type = ship_hull_cruiser_2
+							equipment_variant = "Duca degli Abruzzi Class"
 							creator = ROOT
-							name = "OCNB Italian CL 09"
 						}
 						create_ship = {
-							type = ship_hull_cruiser_4
-							equipment_variant = "OCNB Italian Advanced Light Cruiser"
+							type = ship_hull_cruiser_2
+							equipment_variant = "Duca degli Abruzzi Class"
 							creator = ROOT
-							name = "OCNB Italian CL 10"
 						}
-						transfer_ship = {
-							prefer_name = "OCNB Italian CL 01"
-							type = light_cruiser
-							target = ROOT
-							exclude_refitting = no
+						create_ship = {
+							type = ship_hull_cruiser_2
+							equipment_variant = "Duca degli Abruzzi Class"
+							creator = ROOT
 						}
-						transfer_ship = {
-							prefer_name = "OCNB Italian CL 02"
-							type = light_cruiser
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Italian CL 03"
-							type = light_cruiser
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Italian CL 04"
-							type = light_cruiser
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Italian CL 05"
-							type = light_cruiser
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Italian CL 06"
-							type = light_cruiser
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Italian CL 07"
-							type = light_cruiser
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Italian CL 08"
-							type = light_cruiser
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Italian CL 09"
-							type = light_cruiser
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Italian CL 10"
-							type = light_cruiser
-							target = ROOT
-							exclude_refitting = no
-						}
+						set_country_flag = OCNB_italian_light_cruiser_delivery_initialized
 					}
-					set_country_flag = OCNB_italian_light_cruiser_delivery_initialized
+					else = {
+						ITA = {
+							create_ship = {
+								type = ship_hull_cruiser_4
+								equipment_variant = "OCNB Italian Advanced Light Cruiser"
+								creator = ROOT
+								name = "OCNB Italian CL 01"
+							}
+							create_ship = {
+								type = ship_hull_cruiser_4
+								equipment_variant = "OCNB Italian Advanced Light Cruiser"
+								creator = ROOT
+								name = "OCNB Italian CL 02"
+							}
+							create_ship = {
+								type = ship_hull_cruiser_4
+								equipment_variant = "OCNB Italian Advanced Light Cruiser"
+								creator = ROOT
+								name = "OCNB Italian CL 03"
+							}
+							create_ship = {
+								type = ship_hull_cruiser_4
+								equipment_variant = "OCNB Italian Advanced Light Cruiser"
+								creator = ROOT
+								name = "OCNB Italian CL 04"
+							}
+							create_ship = {
+								type = ship_hull_cruiser_4
+								equipment_variant = "OCNB Italian Advanced Light Cruiser"
+								creator = ROOT
+								name = "OCNB Italian CL 05"
+							}
+							create_ship = {
+								type = ship_hull_cruiser_4
+								equipment_variant = "OCNB Italian Advanced Light Cruiser"
+								creator = ROOT
+								name = "OCNB Italian CL 06"
+							}
+							create_ship = {
+								type = ship_hull_cruiser_4
+								equipment_variant = "OCNB Italian Advanced Light Cruiser"
+								creator = ROOT
+								name = "OCNB Italian CL 07"
+							}
+							create_ship = {
+								type = ship_hull_cruiser_4
+								equipment_variant = "OCNB Italian Advanced Light Cruiser"
+								creator = ROOT
+								name = "OCNB Italian CL 08"
+							}
+							create_ship = {
+								type = ship_hull_cruiser_4
+								equipment_variant = "OCNB Italian Advanced Light Cruiser"
+								creator = ROOT
+								name = "OCNB Italian CL 09"
+							}
+							create_ship = {
+								type = ship_hull_cruiser_4
+								equipment_variant = "OCNB Italian Advanced Light Cruiser"
+								creator = ROOT
+								name = "OCNB Italian CL 10"
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Italian CL 01"
+								type = light_cruiser
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Italian CL 02"
+								type = light_cruiser
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Italian CL 03"
+								type = light_cruiser
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Italian CL 04"
+								type = light_cruiser
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Italian CL 05"
+								type = light_cruiser
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Italian CL 06"
+								type = light_cruiser
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Italian CL 07"
+								type = light_cruiser
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Italian CL 08"
+								type = light_cruiser
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Italian CL 09"
+								type = light_cruiser
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Italian CL 10"
+								type = light_cruiser
+								target = ROOT
+								exclude_refitting = no
+							}
+						}
+						set_country_flag = OCNB_italian_light_cruiser_delivery_initialized
+					}
 				}
 			}
 		}
@@ -3841,129 +4008,185 @@ universal_navy_builder_category = {
 					set_country_flag = OCNB_german_submarine_delivery_initialized
 				}
 				else = {
-					GER = {
+					if = {
+						limit = { tag = GER }
 						create_ship = {
-							type = ship_hull_submarine_4
-							equipment_variant = "OCNB Type XXI Class"
+							type = ship_hull_submarine_2
+							equipment_variant = "Type VII"
 							creator = ROOT
-							name = "OCNB Type XXI 01"
-						}
-						create_ship = {
-							type = ship_hull_submarine_4
-							equipment_variant = "OCNB Type XXI Class"
-							creator = ROOT
-							name = "OCNB Type XXI 02"
 						}
 						create_ship = {
-							type = ship_hull_submarine_4
-							equipment_variant = "OCNB Type XXI Class"
+							type = ship_hull_submarine_2
+							equipment_variant = "Type VII"
 							creator = ROOT
-							name = "OCNB Type XXI 03"
 						}
 						create_ship = {
-							type = ship_hull_submarine_4
-							equipment_variant = "OCNB Type XXI Class"
+							type = ship_hull_submarine_2
+							equipment_variant = "Type VII"
 							creator = ROOT
-							name = "OCNB Type XXI 04"
 						}
 						create_ship = {
-							type = ship_hull_submarine_4
-							equipment_variant = "OCNB Type XXI Class"
+							type = ship_hull_submarine_2
+							equipment_variant = "Type VII"
 							creator = ROOT
-							name = "OCNB Type XXI 05"
 						}
 						create_ship = {
-							type = ship_hull_submarine_4
-							equipment_variant = "OCNB Type XXI Class"
+							type = ship_hull_submarine_2
+							equipment_variant = "Type VII"
 							creator = ROOT
-							name = "OCNB Type XXI 06"
 						}
 						create_ship = {
-							type = ship_hull_submarine_4
-							equipment_variant = "OCNB Type XXI Class"
+							type = ship_hull_submarine_2
+							equipment_variant = "Type VII"
 							creator = ROOT
-							name = "OCNB Type XXI 07"
 						}
 						create_ship = {
-							type = ship_hull_submarine_4
-							equipment_variant = "OCNB Type XXI Class"
+							type = ship_hull_submarine_2
+							equipment_variant = "Type VII"
 							creator = ROOT
-							name = "OCNB Type XXI 08"
 						}
 						create_ship = {
-							type = ship_hull_submarine_4
-							equipment_variant = "OCNB Type XXI Class"
+							type = ship_hull_submarine_2
+							equipment_variant = "Type VII"
 							creator = ROOT
-							name = "OCNB Type XXI 09"
 						}
 						create_ship = {
-							type = ship_hull_submarine_4
-							equipment_variant = "OCNB Type XXI Class"
+							type = ship_hull_submarine_2
+							equipment_variant = "Type VII"
 							creator = ROOT
-							name = "OCNB Type XXI 10"
 						}
-						transfer_ship = {
-							prefer_name = "OCNB Type XXI 01"
-							type = submarine
-							target = ROOT
-							exclude_refitting = no
+						create_ship = {
+							type = ship_hull_submarine_2
+							equipment_variant = "Type VII"
+							creator = ROOT
 						}
-						transfer_ship = {
-							prefer_name = "OCNB Type XXI 02"
-							type = submarine
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Type XXI 03"
-							type = submarine
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Type XXI 04"
-							type = submarine
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Type XXI 05"
-							type = submarine
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Type XXI 06"
-							type = submarine
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Type XXI 07"
-							type = submarine
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Type XXI 08"
-							type = submarine
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Type XXI 09"
-							type = submarine
-							target = ROOT
-							exclude_refitting = no
-						}
-						transfer_ship = {
-							prefer_name = "OCNB Type XXI 10"
-							type = submarine
-							target = ROOT
-							exclude_refitting = no
-						}
+						set_country_flag = OCNB_german_submarine_delivery_initialized
 					}
-					set_country_flag = OCNB_german_submarine_delivery_initialized
+					else = {
+						GER = {
+							create_ship = {
+								type = ship_hull_submarine_4
+								equipment_variant = "OCNB Type XXI Class"
+								creator = ROOT
+								name = "OCNB Type XXI 01"
+							}
+							create_ship = {
+								type = ship_hull_submarine_4
+								equipment_variant = "OCNB Type XXI Class"
+								creator = ROOT
+								name = "OCNB Type XXI 02"
+							}
+							create_ship = {
+								type = ship_hull_submarine_4
+								equipment_variant = "OCNB Type XXI Class"
+								creator = ROOT
+								name = "OCNB Type XXI 03"
+							}
+							create_ship = {
+								type = ship_hull_submarine_4
+								equipment_variant = "OCNB Type XXI Class"
+								creator = ROOT
+								name = "OCNB Type XXI 04"
+							}
+							create_ship = {
+								type = ship_hull_submarine_4
+								equipment_variant = "OCNB Type XXI Class"
+								creator = ROOT
+								name = "OCNB Type XXI 05"
+							}
+							create_ship = {
+								type = ship_hull_submarine_4
+								equipment_variant = "OCNB Type XXI Class"
+								creator = ROOT
+								name = "OCNB Type XXI 06"
+							}
+							create_ship = {
+								type = ship_hull_submarine_4
+								equipment_variant = "OCNB Type XXI Class"
+								creator = ROOT
+								name = "OCNB Type XXI 07"
+							}
+							create_ship = {
+								type = ship_hull_submarine_4
+								equipment_variant = "OCNB Type XXI Class"
+								creator = ROOT
+								name = "OCNB Type XXI 08"
+							}
+							create_ship = {
+								type = ship_hull_submarine_4
+								equipment_variant = "OCNB Type XXI Class"
+								creator = ROOT
+								name = "OCNB Type XXI 09"
+							}
+							create_ship = {
+								type = ship_hull_submarine_4
+								equipment_variant = "OCNB Type XXI Class"
+								creator = ROOT
+								name = "OCNB Type XXI 10"
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Type XXI 01"
+								type = submarine
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Type XXI 02"
+								type = submarine
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Type XXI 03"
+								type = submarine
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Type XXI 04"
+								type = submarine
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Type XXI 05"
+								type = submarine
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Type XXI 06"
+								type = submarine
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Type XXI 07"
+								type = submarine
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Type XXI 08"
+								type = submarine
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Type XXI 09"
+								type = submarine
+								target = ROOT
+								exclude_refitting = no
+							}
+							transfer_ship = {
+								prefer_name = "OCNB Type XXI 10"
+								type = submarine
+								target = ROOT
+								exclude_refitting = no
+							}
+						}
+						set_country_flag = OCNB_german_submarine_delivery_initialized
+					}
 				}
 			}
 		}

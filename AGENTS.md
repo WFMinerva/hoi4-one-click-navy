@@ -1,7 +1,7 @@
 # Repository working rules
 
 1. Read `docs/BASELINE.md` and `docs/PROJECT_EXPERIENCE.zh-CN.md` before changing gameplay files.
-2. Treat `src/` as the frozen v6.3 release baseline until a generator proves equivalent output.
+2. Treat `src/` as the frozen v6.4 release baseline (byte-identical to generator output); update `tests/baseline.sha256` only after user-declared in-game acceptance.
 3. Do not grant technologies, ship presets, or ships to a design-reference country.
 4. Do not reintroduce bare `create_ship` for the verified Hungarian repeat-delivery paths.
 5. Keep localisation values on one physical line; use `\n` for in-game line breaks.

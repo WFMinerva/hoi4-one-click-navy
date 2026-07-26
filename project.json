@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "One-Click Navy Builder",
-  "stable_version": "6.3",
+  "stable_version": "6.4",
   "supported_game_version": "1.19.*",
   "required_dlc": [
     "Man the Guns"

@@ -37,7 +37,7 @@ python tools/generate_decisions.py; python tools/compare_decisions.py
 
 ## 基线清单
 
-`tests/baseline.sha256` 冻结 v6.3 正式源码。普通开发不得更新它。
+`tests/baseline.sha256` 冻结当前稳定正式源码（现为 v6.4）。普通开发不得更新它。
 
 只有用户已经实机验收并明确宣布新的稳定版本后，才可以运行：
 
