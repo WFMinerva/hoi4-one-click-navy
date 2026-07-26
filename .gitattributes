@@ -1,8 +1,14 @@
-# Preserve the imported release payload exactly as shipped.
-src/** -text
-
 # Keep repository documentation predictable across platforms.
 *.md text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sha256 text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
 
+# Preserve the imported release payload exactly as shipped. Keep this after
+# the general text rules so source localisation files retain their exact BOM
+# and line endings.
+src/** -text
