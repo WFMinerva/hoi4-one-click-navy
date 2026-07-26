@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "description": "Structured parameters for the three universal fixed-port OOB batch families. Rebuilds history/units/OCNB_HUN_* OOB files exactly as the v6.3 stable baseline.",
+  "owner_tag": "HUN",
+  "batches": 256,
+  "ships_per_batch": 10,
+  "families": [
+    {
+      "name": "british_destroyers_portsmouth",
+      "oob_slug": "OCNB_HUN_british_destroyers_portsmouth",
+      "port_name": "Portsmouth",
+      "province": 9458,
+      "fleet_name": "OCNB Portsmouth Delivery Fleet",
+      "task_force_name": "OCNB British Destroyer Squadron",
+      "ship_name_prefix": "OCNB Battle",
+      "version_name": "OCNB Battle Class",
+      "definition": "destroyer",
+      "hull": "ship_hull_light_4"
+    },
+    {
+      "name": "italian_light_cruisers_la_spezia",
+      "oob_slug": "OCNB_HUN_italian_light_cruisers_la_spezia",
+      "port_name": "La Spezia",
+      "province": 6973,
+      "fleet_name": "OCNB La Spezia Delivery Fleet",
+      "task_force_name": "OCNB Italian Light Cruiser Squadron",
+      "ship_name_prefix": "OCNB Italian CL",
+      "version_name": "OCNB Italian Advanced Light Cruiser",
+      "definition": "light_cruiser",
+      "hull": "ship_hull_cruiser_4"
+    },
+    {
+      "name": "german_submarines_kiel",
+      "oob_slug": "OCNB_HUN_german_submarines_kiel",
+      "port_name": "Kiel",
+      "province": 6389,
+      "fleet_name": "OCNB Kiel Delivery Fleet",
+      "task_force_name": "OCNB Type XXI Submarine Flotilla",
+      "ship_name_prefix": "OCNB Type XXI",
+      "version_name": "OCNB Type XXI Class",
+      "definition": "submarine",
+      "hull": "ship_hull_submarine_4"
+    }
+  ]
+}

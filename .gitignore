@@ -14,6 +14,9 @@
 /crashes/
 /shadercache/
 
+# Generator output (temporary, compared against baseline, never shipped)
+/tools/_generated_oob/
+
 # Local tooling and editor state
 /.tmp/
 /.cache/
