@@ -1,5 +1,7 @@
 # 一键建设海军 / One-Click Navy Builder
 
+> 项目总入口（状态快照、待办、目录地图、阅读顺序）见 [AGENTS.md](AGENTS.md)；本文件负责：对外功能说明、安装方法与稳定性口径。
+
 [![Steam Workshop](https://img.shields.io/badge/Steam-Workshop-1b2838?logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=3765832437)
 
 《一键建设海军》是面向《钢铁雄心 IV》单人沙盒玩法的玩家专用海军决议 MOD。它允许玩家立即获得预设舰队或舰艇，同时尽量不修改原版流程、AI、国策和无关国家。
@@ -8,7 +10,7 @@
 
 v6.4 起，当执行国就是设计参考国本体时（英国点英驱、意大利点意巡、德国点德潜），交付舰船改用该国原版自有预设（按开始日期分档），不再使用 OCNB 通用设计；科技授予与其余国家路径不变。
 
-## v6.3 功能
+## 功能内容
 
 国家专属内容：
 
@@ -51,11 +53,11 @@ Documents/Paradox Interactive/Hearts of Iron IV/mod/
 
 详细证据与维护纪律见：
 
-- [v6.3 基线记录](docs/BASELINE.md)
+- [稳定基线记录](docs/BASELINE.md)
 - [开发与自动验证](docs/DEVELOPMENT.md)
 - [项目经验与问题解决手册](docs/PROJECT_EXPERIENCE.zh-CN.md)
-- [v6.3 完整交接单](docs/V6.3_HANDOVER.zh-CN.md)
-- [发布前静态自检报告](docs/V6.3_STATIC_VALIDATION.zh-CN.md)
+- [v6.3 完整交接单（历史归档）](docs/archive/V6.3_HANDOVER.zh-CN.md)
+- [发布前静态自检报告（历史归档）](docs/archive/V6.3_STATIC_VALIDATION.zh-CN.md)
 
 ## 开发
 
