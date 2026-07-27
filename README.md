@@ -43,7 +43,7 @@ Documents/Paradox Interactive/Hearts of Iron IV/mod/
 ## 稳定性口径
 
 - v6.4 的强国本体自有预设交付已由用户实机确认（1936/1939 英国、意大利、德国本体及匈牙利、非本体回归）；最近测试启动的 `error.log` 为空（日志确认，仅覆盖该次启动）；
-- v6.4 正式包 SHA-256：`280d537561e6730fdf38425fb655e6c0d61d75354abe3cf43f123b1d2fd22b18`；
+- v6.4 正式包 SHA-256：`501ee95a0c7bfe96b2b337a0fec22dcf004407c10e2d279b58d687c6334176a1`（2026-07-27 起由 `tools/build_release.py` 确定性打包并重记；此前手工打包的哈希 `280d5375…` 作废，两包内容同为 v6.4 基线 809 文件）；
 - v6.3 正式包 SHA-256：`0c8a0dabf950912f8d6c91695f059dac6f4531a0cb00990c84cd8e8def4a96b6`；
 - 三类通用舰艇的首批与后续批次已由用户实机确认可生成；
 - 当前主要实机回归国家为匈牙利，尚未逐国验证所有玩家国家；
@@ -63,6 +63,18 @@ Documents/Paradox Interactive/Hearts of Iron IV/mod/
 
 `main` 只保存稳定基线。新功能从独立分支开发，通过静态检查、日志检查和实机验收后再合并。生成器架构已建立并与基线逐字节等价，下一步计划开发日本先进战列舰；美国先进航母及舰载机绑定仍属于高风险后续功能。
 
-仓库暂未声明开源许可证。未经明确许可，不应假定可以再分发或衍生使用。
+## English
+
+**One-Click Navy Builder** is a player-only naval decision mod for Hearts of Iron IV single-player sandbox play. It lets you instantly receive pre-designed fleets and ships through decisions, while leaving the vanilla flow, AI, national focuses and unrelated countries untouched. Current stable version: **v6.4**, for **HOI4 1.19.x**, requires **Man the Guns**.
+
+- Country-specific fleets: CHI (modernized Beiyang Fleet, Beiyang memorial fleet), PRC (People's Navy, modernized capital fleet), MAN (Japanese-style preset fleet);
+- Universal decisions (repeatable, 0 PP, AI-blocked): advanced British-style destroyers, Italian-style light cruisers and German Type XXI submarines, 10 ships per execution;
+- Technologies, ship presets and delivered ships belong to the executing country; design-reference countries gain nothing. Since v6.4, when the executing country IS the reference power (UK/Italy/Germany), deliveries use that country's own vanilla presets instead.
+
+Install via the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3765832437) or copy `src/one_click_navy_builder_v63` and `src/one_click_navy_builder_v63.mod` into your HOI4 `mod/` folder.
+
+## 许可证
+
+本作品采用 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hans) 许可（署名-非商业性使用-禁止演绎），全文见 [LICENSE](LICENSE)。
 
 作者：**HAPPYADONG**

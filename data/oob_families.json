@@ -78,6 +78,18 @@
         "mid_1_custom_slot": "ship_torpedo_4",
         "mid_2_custom_slot": "ship_anti_air_4",
         "rear_1_custom_slot": "ship_depth_charge_4"
+      },
+      "localisation": {
+        "english": {
+          "name": "Build Advanced British Destroyers",
+          "desc": "Immediately construct a group of advanced destroyers based on British design principles and equipped with modern dual-purpose guns, torpedoes, sonar, anti-aircraft weapons, and anti-submarine systems. This decision costs 0 Political Power, may be repeated, and is unavailable to the AI.",
+          "tt": "Immediately receive §Y10 advanced British-style destroyers§!.\\nOn first use, the executing country creates and owns its own fixed §YOCNB Battle Class§! variant and receives only the required technologies.\\nEvery fixed-port delivery batch is created at §YPortsmouth (9458)§! with a separate set of ship names; Britain receives no technology or variant."
+        },
+        "simp_chinese": {
+          "name": "一键建造英国先进驱逐舰",
+          "desc": "立即获得一批以英国先进驱逐舰设计为基础、装备现代化两用炮、鱼雷、声呐、防空与反潜系统的舰艇。本决议消耗0政治点，可重复执行，AI不可使用。",
+          "tt": "立即获得§Y10艘英国风格先进驱逐舰§!。\\n首次执行时，执行国在自己名下创建固定的§YOCNB Battle Class§!预设，并仅补齐执行国自身所需科技。\\n固定港口交付路径的每一批舰艇均在§Y朴茨茅斯（9458）§!生成，并使用独立舰名；英国不会获得科技或舰型。"
+        }
       }
     },
     {
@@ -145,6 +157,18 @@
         "mid_2_custom_slot": "ship_airplane_launcher_2",
         "rear_1_custom_slot": "ship_light_medium_battery_4",
         "rear_2_custom_slot": "ship_anti_air_4"
+      },
+      "localisation": {
+        "english": {
+          "name": "Build Advanced Italian Light Cruisers",
+          "desc": "Immediately obtain a group of 1944 light cruisers based on advanced Italian design principles and fitted with top-tier modules. The decision costs 0 Political Power, is repeatable, and cannot be used by the AI.",
+          "tt": "Immediately receive §Y10 advanced Italian-style light cruisers§!.\\nOn first use, the executing country creates and owns the fixed §YOCNB Italian Advanced Light Cruiser§! design and receives only the required technologies.\\nEvery fixed-port delivery batch is created at §YLa Spezia (6973)§! with a separate set of ship names; Italy receives no technology or design."
+        },
+        "simp_chinese": {
+          "name": "一键建造意大利先进轻巡洋舰",
+          "desc": "立即获得一批采用意大利先进设计思路、装备顶级模块的1944年型轻巡洋舰。本决议消耗0政治点，可重复执行，AI不可使用。",
+          "tt": "立即获得§Y10艘意大利风格先进轻巡洋舰§!。\\n首次执行时，执行国在自己名下创建固定的§YOCNB Italian Advanced Light Cruiser§!预设，并仅补齐执行国自身所需科技。\\n固定港口交付路径的每一批舰艇均在§Y拉斯佩齐亚（6973）§!生成，并使用独立舰名；意大利不会获得科技或舰型。"
+        }
       }
     },
     {
@@ -190,7 +214,40 @@
         "front_1_custom_slot": "ship_torpedo_sub_4",
         "mid_1_custom_slot": "ship_sub_snorkel_2",
         "rear_1_custom_slot": "ship_torpedo_sub_4"
+      },
+      "localisation": {
+        "english": {
+          "name": "Build Advanced German Type XXI Submarines",
+          "desc": "Immediately obtain a group of advanced submarines based on the German Type XXI, using the 1944 hull with top-tier torpedoes, engines, and snorkels. The decision costs 0 Political Power, is repeatable, and cannot be used by the AI.",
+          "tt": "Immediately receive §Y10 advanced German Type XXI-style submarines§!.\\nOn first use, the executing country creates and owns the fixed §YOCNB Type XXI Class§! design and receives only the required technologies.\\nEvery fixed-port delivery batch is created at §YKiel (6389)§! with a separate set of ship names; Germany receives no technology or design."
+        },
+        "simp_chinese": {
+          "name": "一键建造德国XXI型先进潜艇",
+          "desc": "立即获得一批以德国XXI型为基础、采用1944年舰体并装备顶级鱼雷、引擎与通气管的先进潜艇。本决议消耗0政治点，可重复执行，AI不可使用。",
+          "tt": "立即获得§Y10艘德国XXI型风格先进潜艇§!。\\n首次执行时，执行国在自己名下创建固定的§YOCNB Type XXI Class§!预设，并仅补齐执行国自身所需科技。\\n固定港口交付路径的每一批舰艇均在§Y基尔（6389）§!生成，并使用独立舰名；德国不会获得科技或舰型。"
+        }
       }
     }
-  ]
+  ],
+  "localisation": {
+    "languages": ["english", "simp_chinese"],
+    "category_key": "universal_navy_builder_category",
+    "category": {
+      "english": {
+        "name": "Universal Navy Construction",
+        "desc": "Provides repeatable fleet-construction decisions for any player-controlled country without replacing or restricting existing country-specific naval decisions."
+      },
+      "simp_chinese": {
+        "name": "全国家通用海军建设",
+        "desc": "为玩家控制的任意国家提供可重复执行的舰队建设决议，不会取代或限制原有国家专属海军决议。"
+      }
+    },
+    "shared_keys": {
+      "OCNB_has_controlled_port_tt": {
+        "english": "Control at least one state with a §Ynaval base§!",
+        "simp_chinese": "控制至少一个拥有§Y海军基地§!的地区"
+      }
+    },
+    "note": "Per-key strings are complete verbatim values, not templates: each family's _tt embeds its port_name/province/version_name mid-sentence with language-specific wording, so interpolation would not reproduce the baseline bytes. In JSON, '\\\\n' stores the literal two-character backslash-n HOI4 escape that appears in the .yml files."
+  }
 }

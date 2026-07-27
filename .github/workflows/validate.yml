@@ -21,3 +21,18 @@ jobs:
 
       - name: Run static validation
         run: python tools/validate.py
+
+      - name: Prove OOB generator equivalence
+        run: |
+          python tools/generate_oob.py
+          python tools/compare_oob.py
+
+      - name: Prove decisions generator equivalence
+        run: |
+          python tools/generate_decisions.py
+          python tools/compare_decisions.py
+
+      - name: Prove localisation generator equivalence
+        run: |
+          python tools/generate_localisation.py
+          python tools/compare_localisation.py

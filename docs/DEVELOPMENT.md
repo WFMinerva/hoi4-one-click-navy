@@ -25,15 +25,17 @@ GitHub Actions 在每次 push 和 Pull Request 时运行同一检查。
 
 ## 生成器等价性检查
 
-`data/oob_families.json`（schema_version 2）是三类通用舰艇家族的唯一数据源，同时驱动两个生成器：
+`data/oob_families.json`（schema_version 2）是三类通用舰艇家族的唯一数据源，同时驱动三个生成器：
 
 ```powershell
 python tools/generate_oob.py; python tools/compare_oob.py
 python tools/generate_decisions.py; python tools/compare_decisions.py
+python tools/generate_localisation.py; python tools/compare_localisation.py
 ```
 
 - `generate_oob.py` 重建 768 个匈牙利固定港口批次 OOB，`compare_oob.py` 证明其与基线逐字节一致；
-- `generate_decisions.py` 重建 `universal_navy_builder_decisions.txt`（含 768 条交付分支），`compare_decisions.py` 比对其与基线的 SHA-256。
+- `generate_decisions.py` 重建 `universal_navy_builder_decisions.txt`（含 768 条交付分支），`compare_decisions.py` 比对其与基线的 SHA-256；
+- `generate_localisation.py` 重建通用家族的中英文本地化 YML（UTF-8 BOM、单物理行），`compare_localisation.py` 比对其与基线的 SHA-256（2026-07-27 新增）。本地化存完整文案不做模板插值——`_tt` 中港口名/省份两语言嵌法不同，见 JSON 中 `localisation.note`。
 
 两个生成器只写入 `tools/` 下的临时目录，不触碰 `src/`。其中 `tech_indent_shallow` 是冻结基线的英国家族历史怪癖开关（科技链缩进和遗留迁移块），不是通用功能，新家族不应使用。
 
@@ -76,7 +78,7 @@ python tools/generate_baseline_manifest.py
 正式包与工坊上传流程（以 v6.4 为例）：
 
 1. 用户实机验收并宣布稳定后，更新版本字段（`.mod`、`descriptor.mod`、`project.json`），运行 `python tools/generate_baseline_manifest.py` 刷新基线；
-2. 用 `src/` 打包 `一键建设海军_One-Click_Navy_Builder_vX.Y_正式版.zip`（ZIP 不入库），把包 SHA-256 补记到 `project.json`、README 和 `docs/BASELINE.md`；
+2. 运行 `python tools/build_release.py` 确定性打包（输出固定为 `一键建设海军_One-Click_Navy_Builder_vX.Y_正式版.zip`，ZIP 不入库），把打印的包 SHA-256 补记到 `project.json`、README 和 `docs/BASELINE.md`；`--staging <目录>` 可同步 steamcmd 暂存目录；
 3. 打标签 `vX.Y.Z` 并推送；
 4. 工坊上传使用 steamcmd（装在 `F:\steamcmd`，配置 `F:\steamcmd\hoi4_ocnb_workshop.vdf`）：
 

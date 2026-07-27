@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "project.json"
+OOB_DATA_PATH = ROOT / "data" / "oob_families.json"
 SHIP_BLOCK = re.compile(rb"(?m)^\s*ship\s*=\s*\{")
 LOCALISATION_LINE = re.compile(
     r'^\s+([A-Za-z0-9_.-]+):\d*\s+".*"\s*(?:#.*)?$'
@@ -164,7 +165,32 @@ def find_hungary_if_blocks(text: str, validation: Validation) -> list[str]:
     return blocks
 
 
-def validate_batches(config: dict, mod_directory: Path, validation: Validation) -> None:
+def load_batch_families(validation: Validation) -> list[dict]:
+    """Derive batch-family check parameters from the generator data source.
+
+    data/oob_families.json is the single source of truth for the universal
+    families; project.json no longer duplicates these fields.
+    """
+    try:
+        data = json.loads(OOB_DATA_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        validation.errors.append(f"Cannot read {OOB_DATA_PATH.relative_to(ROOT)}: {error}")
+        return []
+    families = []
+    for family in data["families"]:
+        families.append(
+            {
+                "name": family["name"],
+                "glob": f"{family['oob_slug']}_b*.txt",
+                "oob_prefix": f"{family['oob_slug']}_",
+                "batches": data["batches"],
+                "ships_per_batch": data["ships_per_batch"],
+            }
+        )
+    return families
+
+
+def validate_batches(families: list[dict], mod_directory: Path, validation: Validation) -> None:
     units = mod_directory / "history" / "units"
     decisions = (
         mod_directory
@@ -175,11 +201,11 @@ def validate_batches(config: dict, mod_directory: Path, validation: Validation) 
     text = decisions.read_text(encoding="utf-8-sig")
     hungary_blocks = find_hungary_if_blocks(text, validation)
     validation.require(
-        len(hungary_blocks) == len(config["batch_families"]),
+        len(hungary_blocks) == len(families),
         "Expected one tag = HUN block for each configured batch family",
     )
 
-    for family in config["batch_families"]:
+    for family in families:
         files = sorted(units.glob(family["glob"]))
         validation.require(
             len(files) == family["batches"],
@@ -215,7 +241,7 @@ def validate_batches(config: dict, mod_directory: Path, validation: Validation) 
             re.findall(r'(?m)^\s*load_oob\s*=\s*"OCNB_HUN_', block)
         )
         validation.require(
-            load_count == config["batch_families"][index - 1]["batches"],
+            load_count == families[index - 1]["batches"],
             f"Hungary delivery block {index}: expected 256 load_oob branches, "
             f"found {load_count}",
         )
@@ -273,7 +299,7 @@ def main() -> int:
     validate_metadata(config, validation)
     if mod_directory.is_dir():
         validate_braces(mod_directory, validation)
-        validate_batches(config, mod_directory, validation)
+        validate_batches(load_batch_families(validation), mod_directory, validation)
         validate_localisation(mod_directory, validation)
 
     for note in validation.notes:

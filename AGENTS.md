@@ -21,7 +21,7 @@
 1. **日本先进战列舰**：每次 4 艘，固定日本代表港口，科技和预设归执行国，日本本体不获得内容；先用 HUN 实测首批和第二批。建议先于航母开发（技术风险更低）。
 2. **美国先进航母**（最高风险）：舰载机联队绑定是未解决的技术难点；必须先做单舰原型，验证"动态生成航母后舰载机实际上舰并满载"，不得以国家库存飞机冒充。见 [docs/PROJECT_EXPERIENCE.zh-CN.md](docs/PROJECT_EXPERIENCE.zh-CN.md) §4.11。
 3. **其他国家逐国实机回归**：通用决议面向所有玩家国家，目前主要实机验收国只有匈牙利；出现特定国家问题时以当前基线为底稿做最小修复，不重构已通过的匈牙利路径。
-4. **生成器接管 `src/`**：生成器已能字节级重建 768 个批次 OOB 和通用决议文件，但尚未接管 `src/`；本地化文件尚未纳入生成。接管闸门见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+4. **生成器接管 `src/`**（2026-07-27 更新）：768 个批次 OOB、通用决议文件和通用本地化文件均已能字节级重建；决议文件已由生成器实际产出（v6.4），OOB 与本地化文件尚未接管 `src/`。接管闸门见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 ## 目录地图
 
@@ -30,11 +30,12 @@
 | `.git/`、`.github/` | git 仓库与 CI（`validate.yml`，push/PR 时运行 `tools/validate.py`） | CI 配置谨慎改；禁止强推、重写历史、删 tag |
 | `AGENTS.md` | 本文件，项目总入口 | 状态/待办/结构变化时同步更新 |
 | `README.md` | 对外说明（功能、安装、稳定性口径） | 版本发布时更新，须反映当前稳定版 |
-| `project.json` | 机器可读的项目元数据（版本、路径、批次家族、包哈希） | 版本发布时随基线一起更新 |
+| `project.json` | 机器可读的项目元数据（版本、路径、包哈希） | 版本发布时随基线一起更新 |
+| `LICENSE` | CC BY-NC-ND 4.0 许可证全文 | 不换许可证就不动 |
 | `src/one_click_navy_builder_v63/` | 可被 HOI4 直接加载的 MOD 本体（808 个文件，含 768 个批次 OOB） | **冻结基线**：只能在功能分支上改，且须通过静态检查 + 用户实机验收 |
 | `src/one_click_navy_builder_v63.mod` | 外部启动文件，与内部 `descriptor.mod` 元数据须保持一致 | 随版本发布更新 |
-| `data/oob_families.json` | 三类通用舰艇家族的唯一数据源（schema v2），驱动两个生成器 | 新舰种时扩展；注意英国家族的 `tech_indent_shallow` 是历史怪癖开关，新家族不得使用 |
-| `tools/` | 生成器（`generate_*.py`）、等价比较（`compare_*.py`）、基线清单生成、静态校验（`validate.py`） | 可改；`_generated_oob/`、`_generated_decisions/` 是临时输出目录，已被 gitignore，生成器不得写入 `src/` |
+| `data/oob_families.json` | 通用舰艇家族的唯一数据源（schema v2），驱动三个生成器（OOB、决议、本地化） | 新舰种时扩展；注意英国家族的 `tech_indent_shallow` 是历史怪癖开关，新家族不得使用 |
+| `tools/` | 生成器（`generate_*.py`）、等价比较（`compare_*.py`）、基线清单生成、静态校验（`validate.py`）、发布打包（`build_release.py`） | 可改；`_generated_*` 是临时输出目录，已被 gitignore，生成器不得写入 `src/` |
 | `tests/baseline.sha256` | 冻结基线的逐文件 SHA-256 清单 | **只在用户实机验收并宣布新稳定版后**，才能用 `tools/generate_baseline_manifest.py` 重新生成 |
 | `docs/` | 基线、开发、测试、架构、经验文档；`docs/archive/` 为历史文档 | 可更新；过时内容就地更新并标注日期，历史文档移入 archive |
 | 根目录 `一键建设海军_..._v6.4_正式版.zip` | v6.4 正式发布包 | 不入库（.gitignore），发布时重新打包 |
@@ -49,9 +50,10 @@
 python tools/validate.py            # 基线比对、元数据一致、花括号、批次数量、本地化 BOM 等
 python tools/generate_oob.py; python tools/compare_oob.py              # 生成器等价：768 个批次 OOB
 python tools/generate_decisions.py; python tools/compare_decisions.py  # 生成器等价：通用决议文件
+python tools/generate_localisation.py; python tools/compare_localisation.py  # 生成器等价：通用本地化
 ```
 
-CI（GitHub Actions）在每次 push 和 PR 时运行 `tools/validate.py`。CI 通过只代表**静态确认**，不能替代 HOI4 实机测试；结论分级（静态/日志/实机/稳定基准/已接受限制/未覆盖）见 [docs/TESTING.md](docs/TESTING.md)。
+CI（GitHub Actions）在每次 push 和 PR 时运行以上全部检查。CI 通过只代表**静态确认**，不能替代 HOI4 实机测试；结论分级（静态/日志/实机/稳定基准/已接受限制/未覆盖）见 [docs/TESTING.md](docs/TESTING.md)。
 
 ### 提交前注意
 

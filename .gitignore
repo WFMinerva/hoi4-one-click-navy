@@ -17,6 +17,7 @@
 # Generator output (temporary, compared against baseline, never shipped)
 /tools/_generated_oob/
 /tools/_generated_decisions/
+/tools/_generated_localisation/
 
 # Local tooling and editor state
 /.tmp/
