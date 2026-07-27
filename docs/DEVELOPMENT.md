@@ -90,6 +90,19 @@ F:\steamcmd\steamcmd.exe +login <Steam用户名> +workshop_build_item F:\steamcm
 
 上传前确认暂存目录与 `src/` 逐文件一致，并更新 VDF 里的 `changenote`。
 
+### steamcmd 实操要点（2026-07-27 补充）
+
+来源标注：【通用】= steamcmd/VDF 机制本身；【本项目】= 本仓库 v6.4 上传实测；【他项目】= 在其他 HOI4 MOD 项目实测，本项目尚未覆盖。
+
+- 【他项目】VDF 加 `"title"`、`"description"` 字段可随更新一并改工坊标题和简介（不加则保持现状）；**标签**仍需在网页或 Steam 客户端物品页手动编辑；
+- 【他项目】简介正文不能含 ASCII 双引号（会破坏 VDF 字符串配对），中文引号无影响；简介支持 Steam BBCode（`[h1]`、`[b]`、`[list]`、`[*]`、`[url]` 等）；
+- 【他项目】只改简介或 changenote 而 MOD 内容不变时，日志显示 `No content change detected` 属正常，简介仍会随本次更新提交；
+- 【通用】任何一步报错（如 `Failed to read preview file`）意味着**整个更新未生效**，修复后必须完整重跑；
+- 【通用】changenote 只能追加、不能改历史；写错了只能在下一条 changenote 里更正；
+- 【通用】VDF 路径统一用正斜杠（`F:/steamcmd/...`）：反斜杠加字母的序列（如 `\t`）可能被解析成转义字符。本项目 v6.4 上传时 VDF 曾用反斜杠且成功，但 2026-07-27 已改为正斜杠消除隐患；
+- 【本项目】成功标志：输出 `Committing update...Success`；也可查 `F:\steamcmd\logs\workshop_log.txt`；
+- 【通用】物品 ID 归属上传账号，换账号上传同一 ID 会失败。
+
 ## 证据要求
 
 所有结论必须标注为静态确认、日志确认、实机确认、稳定基准、已接受限制或未覆盖。CI 通过只代表静态确认，不能替代 HOI4 实机测试。
