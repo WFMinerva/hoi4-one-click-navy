@@ -16,11 +16,13 @@ import hashlib
 import sys
 from pathlib import Path
 
+from oob_schema import SchemaError, load_oob_config
+
 ROOT = Path(__file__).resolve().parents[1]
 GEN_DIR = ROOT / "tools" / "_generated_localisation"
 MANIFEST = ROOT / "tests" / "baseline.sha256"
 MOD_PREFIX = "src/one_click_navy_builder_v63/localisation"
-LANGUAGES = ["english", "simp_chinese"]
+DATA_PATH = ROOT / "data" / "oob_families.json"
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -28,6 +30,13 @@ def sha256_bytes(data: bytes) -> str:
 
 
 def main() -> int:
+    try:
+        config = load_oob_config(DATA_PATH)
+    except SchemaError as error:
+        print(f"EQUIVALENCE: FAILED\n  ERROR {error}")
+        return 1
+    languages = config["localisation"]["languages"]
+
     baseline_digests: dict[str, str] = {}
     for line in MANIFEST.read_text(encoding="utf-8").splitlines():
         if not line.strip():
@@ -37,7 +46,7 @@ def main() -> int:
 
     errors = []
     failed = False
-    for language in LANGUAGES:
+    for language in languages:
         filename = f"universal_navy_builder_l_{language}.yml"
         baseline_rel = f"{MOD_PREFIX}/{language}/{filename}"
         gen_file = GEN_DIR / language / filename

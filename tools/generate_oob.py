@@ -3,22 +3,23 @@
 
 This generator writes to a TEMPORARY output directory only. Per
 docs/ARCHITECTURE.md it must NOT overwrite src/ until its output is proven
-byte-for-byte equivalent to the v6.3 stable baseline and a human review plus
-in-game regression have been completed.
+byte-for-byte equivalent to the current stable baseline and a human review
+plus any necessary in-game regression have been completed.
 
 Usage:
     python tools/generate_oob.py [output_dir]
 
 If output_dir is omitted, it defaults to tools/_generated_oob/.
 Every file is written with LF newlines, no BOM, and a single trailing LF,
-matching the v6.3 baseline byte layout.
+matching the frozen baseline byte layout.
 """
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
+
+from oob_schema import SchemaError, load_oob_config
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "oob_families.json"
@@ -71,7 +72,11 @@ def ship_name(prefix: str, batch: int, index: int) -> str:
     return f"{prefix} B{batch:03d}-{index:02d}"
 
 
-def render_family(family: dict, owner: str, batches: int, ships_per_batch: int) -> dict[str, bytes]:
+def render_family(family: dict) -> dict[str, bytes]:
+    delivery = family["delivery"]
+    owner = delivery["fixed_oob_executor_tag"]
+    batches = delivery["batches"]
+    ships_per_batch = delivery["ships_per_batch"]
     rendered: dict[str, bytes] = {}
     for batch in range(1, batches + 1):
         ships = "".join(
@@ -99,15 +104,16 @@ def render_family(family: dict, owner: str, batches: int, ships_per_batch: int) 
 
 def main(argv: list[str]) -> int:
     out_dir = Path(argv[1]) if len(argv) > 1 else DEFAULT_OUT
-    config = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    owner = config["owner_tag"]
-    batches = config["batches"]
-    ships_per_batch = config["ships_per_batch"]
+    try:
+        config = load_oob_config(DATA_PATH)
+    except SchemaError as error:
+        print(f"ERROR {error}", file=sys.stderr)
+        return 1
 
     out_dir.mkdir(parents=True, exist_ok=True)
     total = 0
     for family in config["families"]:
-        rendered = render_family(family, owner, batches, ships_per_batch)
+        rendered = render_family(family)
         for filename, data in rendered.items():
             # newline="" prevents any platform newline translation; data is LF.
             (out_dir / filename).write_bytes(data)

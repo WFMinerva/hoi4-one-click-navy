@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Byte-for-byte equivalence check between generated OOB and the v6.3 baseline.
+"""Byte-for-byte equivalence check between generated OOB and the stable baseline.
 
 Reads tests/baseline.sha256 (the frozen manifest) and confirms that every
 generated OOB file under tools/_generated_oob/ reproduces the exact SHA-256
@@ -14,10 +14,13 @@ import hashlib
 import sys
 from pathlib import Path
 
+from oob_schema import SchemaError, load_oob_config
+
 ROOT = Path(__file__).resolve().parents[1]
 GEN_DIR = ROOT / "tools" / "_generated_oob"
 MANIFEST = ROOT / "tests" / "baseline.sha256"
 SRC_PREFIX = "src/one_click_navy_builder_v63/history/units/"
+DATA_PATH = ROOT / "data" / "oob_families.json"
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -25,16 +28,25 @@ def sha256_bytes(data: bytes) -> str:
 
 
 def main() -> int:
-    # Load baseline digests for the three universal families only.
+    try:
+        config = load_oob_config(DATA_PATH)
+    except SchemaError as error:
+        print(f"EQUIVALENCE: FAILED\n  ERROR {error}")
+        return 1
+    prefixes = tuple(f"{family['oob_slug']}_b" for family in config["families"])
+
+    # Load baseline digests for the configured universal families only.
     baseline: dict[str, str] = {}
     for line in MANIFEST.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         digest, rel = line.split("  ", 1)
-        if rel.startswith(SRC_PREFIX) and "OCNB_HUN_" in rel:
-            baseline[rel[len(SRC_PREFIX):]] = digest
+        if rel.startswith(SRC_PREFIX):
+            filename = rel[len(SRC_PREFIX):]
+            if filename.startswith(prefixes):
+                baseline[filename] = digest
 
-    generated = {p.name: p for p in GEN_DIR.glob("OCNB_HUN_*.txt")}
+    generated = {p.name: p for p in GEN_DIR.glob("*.txt")}
 
     errors = []
     base_names = set(baseline)

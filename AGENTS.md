@@ -8,20 +8,20 @@
 
 ## 当前状态快照
 
-> 快照日期：**2026-07-27**。接手时请先核对 [README.md](README.md)、[docs/BASELINE.md](docs/BASELINE.md) 和 `git log`/`git status`，确认本节没有过期；如有出入，以基线记录和 git 实际状态为准。
+> 快照日期：**2026-07-28**。接手时请先核对 [README.md](README.md)、[docs/BASELINE.md](docs/BASELINE.md) 和 `git log`/`git status`，确认本节没有过期；如有出入，以基线记录和 git 实际状态为准。
 
 - 稳定版本：**v6.4**（标签 `v6.4.0`），适配 HOI4 **1.19.\***，需要 DLC **Man the Guns**；
 - `src/` 是冻结的 v6.4 发布基线，与生成器输出逐字节一致，受 `tests/baseline.sha256` + `tools/validate.py` + GitHub Actions 保护；
 - v6.4 已由用户实机验收，并于 2026-07-27 通过 steamcmd 更新 Steam 工坊物品 `3765832437`；
-- v6.4 正式包 SHA-256：`280d537561e6730fdf38425fb655e6c0d61d75354abe3cf43f123b1d2fd22b18`（zip 在仓库根目录，已被 .gitignore 排除，不入库）；
-- 当前分支：`main`（唯一稳定基线分支）；历史功能分支 `codex/v6.4-architecture`、`codex/v6.4-own-preset-ships` 已合并。
+- v6.4 正式包 SHA-256：`501ee95a0c7bfe96b2b337a0fec22dcf004407c10e2d279b58d687c6334176a1`（由 `tools/build_release.py` 确定性打包；zip 在仓库根目录，已被 .gitignore 排除，不入库）；
+- 稳定分支：`main`（唯一稳定基线分支）；历史功能分支 `codex/v6.4-architecture`、`codex/v6.4-own-preset-ships` 已合并。
 
 ## 当前待办（按优先级）
 
 1. **日本先进战列舰**：每次 4 艘，固定日本代表港口，科技和预设归执行国，日本本体不获得内容；先用 HUN 实测首批和第二批。建议先于航母开发（技术风险更低）。
 2. **美国先进航母**（最高风险）：舰载机联队绑定是未解决的技术难点；必须先做单舰原型，验证"动态生成航母后舰载机实际上舰并满载"，不得以国家库存飞机冒充。见 [docs/PROJECT_EXPERIENCE.zh-CN.md](docs/PROJECT_EXPERIENCE.zh-CN.md) §4.11。
 3. **其他国家逐国实机回归**：通用决议面向所有玩家国家，目前主要实机验收国只有匈牙利；出现特定国家问题时以当前基线为底稿做最小修复，不重构已通过的匈牙利路径。
-4. **生成器接管 `src/`**（2026-07-27 更新）：768 个批次 OOB、通用决议文件和通用本地化文件均已能字节级重建；决议文件已由生成器实际产出（v6.4），OOB 与本地化文件尚未接管 `src/`。接管闸门见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+4. **生成器接管 `src/`**（2026-07-28 更新）：768 个批次 OOB、通用决议文件和通用本地化文件均已能字节级重建；决议文件已由生成器实际产出（v6.4），OOB 与本地化文件尚未接管 `src/`。数据 schema v3 已把批次数、每批舰数和固定 OOB 执行国下沉到 family，现有输出不变。接管闸门见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 ## 目录地图
 
@@ -34,7 +34,7 @@
 | `LICENSE` | CC BY-NC-ND 4.0 许可证全文 | 不换许可证就不动 |
 | `src/one_click_navy_builder_v63/` | 可被 HOI4 直接加载的 MOD 本体（808 个文件，含 768 个批次 OOB） | **冻结基线**：只能在功能分支上改，且须通过静态检查 + 用户实机验收 |
 | `src/one_click_navy_builder_v63.mod` | 外部启动文件，与内部 `descriptor.mod` 元数据须保持一致 | 随版本发布更新 |
-| `data/oob_families.json` | 通用舰艇家族的唯一数据源（schema v2），驱动三个生成器（OOB、决议、本地化） | 新舰种时扩展；注意英国家族的 `tech_indent_shallow` 是历史怪癖开关，新家族不得使用 |
+| `data/oob_families.json` | 通用舰艇家族的唯一数据源（schema v3），驱动三个生成器（OOB、决议、本地化）；`tools/oob_schema.py` 负责结构校验 | 新舰种时扩展；批次数、每批舰数和固定 OOB 执行国均为 family 级；注意英国家族的 `tech_indent_shallow` 是历史怪癖开关，新家族不得使用 |
 | `tools/` | 生成器（`generate_*.py`）、等价比较（`compare_*.py`）、基线清单生成、静态校验（`validate.py`）、发布打包（`build_release.py`） | 可改；`_generated_*` 是临时输出目录，已被 gitignore，生成器不得写入 `src/` |
 | `tests/baseline.sha256` | 冻结基线的逐文件 SHA-256 清单 | **只在用户实机验收并宣布新稳定版后**，才能用 `tools/generate_baseline_manifest.py` 重新生成 |
 | `docs/` | 基线、开发、测试、架构、经验文档；`docs/archive/` 为历史文档 | 可更新；过时内容就地更新并标注日期，历史文档移入 archive |

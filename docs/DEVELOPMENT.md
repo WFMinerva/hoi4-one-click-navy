@@ -25,7 +25,7 @@ GitHub Actions 在每次 push 和 Pull Request 时运行同一检查。
 
 ## 生成器等价性检查
 
-`data/oob_families.json`（schema_version 2）是三类通用舰艇家族的唯一数据源，同时驱动三个生成器：
+`data/oob_families.json`（schema_version 3）是通用舰艇家族的唯一数据源，同时驱动三个生成器：
 
 ```powershell
 python tools/generate_oob.py; python tools/compare_oob.py
@@ -33,13 +33,15 @@ python tools/generate_decisions.py; python tools/compare_decisions.py
 python tools/generate_localisation.py; python tools/compare_localisation.py
 ```
 
-- `generate_oob.py` 重建 768 个匈牙利固定港口批次 OOB，`compare_oob.py` 证明其与基线逐字节一致；
+- `generate_oob.py` 按各 family 的 `delivery.batches` 和 `delivery.ships_per_batch` 重建固定港口批次 OOB；当前三类合计 768 个，`compare_oob.py` 证明其与基线逐字节一致；
 - `generate_decisions.py` 重建 `universal_navy_builder_decisions.txt`（含 768 条交付分支），`compare_decisions.py` 比对其与基线的 SHA-256；
 - `generate_localisation.py` 重建通用家族的中英文本地化 YML（UTF-8 BOM、单物理行），`compare_localisation.py` 比对其与基线的 SHA-256（2026-07-27 新增）。本地化存完整文案不做模板插值——`_tt` 中港口名/省份两语言嵌法不同，见 JSON 中 `localisation.note`。
 
-两个生成器只写入 `tools/` 下的临时目录，不触碰 `src/`。其中 `tech_indent_shallow` 是冻结基线的英国家族历史怪癖开关（科技链缩进和遗留迁移块），不是通用功能，新家族不应使用。
+三个生成器只写入 `tools/` 下的临时目录，不触碰 `src/`。其中 `tech_indent_shallow` 是冻结基线的英国家族历史怪癖开关（科技链缩进和遗留迁移块），不是通用功能，新家族不应使用。
 
-注意：两个 `generate_*.py` 都不支持 `--help`，第一个位置参数就是输出目录——传 `--help` 会在仓库根目录误建一个名为 `--help` 的输出目录（2026-07 实际踩过，已清理）。
+schema v3 将交付参数下沉到每个 family 的 `delivery` 对象：`strategy`、`fixed_oob_executor_tag`、`batches`、`ships_per_batch`、`fallback_owner_tag` 和 `own_country`。`tools/oob_schema.py` 是读取和校验入口；生成器不兼容 schema v2，也不会静默套用全局默认值。
+
+注意：三个 `generate_*.py` 都不支持 `--help`，第一个位置参数就是输出目录——传 `--help` 会在仓库根目录误建一个名为 `--help` 的输出目录（2026-07 实际踩过，已清理）。
 
 ## 生成器接管 src/ 的标准流程
 
@@ -65,7 +67,7 @@ python tools/generate_baseline_manifest.py
 
 ## 架构阶段
 
-生成器已经建立并与基线逐字节等价，v6.4 的非 HUN 交付分支重构已由生成器产出并发布（2026-07-27 更新）。后续顺序仍适用：
+生成器已经建立并与基线逐字节等价，v6.4 的非 HUN 交付分支重构已由生成器产出并发布；schema v3 已在不改变任何生成输出的前提下把交付规模和固定 OOB 执行国改为 family 级参数（2026-07-28 更新）。后续顺序仍适用：
 
 1. 从稳定文件提取结构化国家、港口、舰型和批次数据；
 2. 生成到临时目录；
