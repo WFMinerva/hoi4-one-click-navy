@@ -3,22 +3,23 @@
 
 This generator writes to a TEMPORARY output directory only. Per
 docs/ARCHITECTURE.md it must NOT overwrite src/ until its output is proven
-byte-for-byte equivalent to the v6.3 stable baseline and a human review plus
-in-game regression have been completed.
+byte-for-byte equivalent to the current stable baseline and a human review
+plus any necessary in-game regression have been completed.
 
 Usage:
     python tools/generate_decisions.py [output_dir]
 
 If output_dir is omitted, it defaults to tools/_generated_decisions/.
 The file is written with LF newlines, no BOM, and a single trailing LF,
-matching the v6.3 baseline byte layout.
+matching the frozen baseline byte layout.
 """
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
+
+from oob_schema import SchemaError, load_oob_config
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "oob_families.json"
@@ -201,9 +202,13 @@ def render_variant(family: dict) -> str:
     return text
 
 
-def render_delivery(family: dict, owner: str, batches: int) -> str:
-    """Hungarian fixed-port delivery chain plus the non-HUN transfer fallback."""
+def render_delivery(family: dict) -> str:
+    """Fixed-port delivery chain plus home-preset and reference-transfer fallbacks."""
     slug = family["flag_slug"]
+    delivery = family["delivery"]
+    owner = delivery["fixed_oob_executor_tag"]
+    batches = delivery["batches"]
+    ships_per_batch = delivery["ships_per_batch"]
     text = ""
     if family["tech_indent_shallow"]:
         text += BRITISH_DELIVERY_COMMENT
@@ -252,9 +257,12 @@ def render_delivery(family: dict, owner: str, batches: int) -> str:
     text += render_home_delivery(family)
     text += (
         "\t\t\t\t\telse = {\n"
-        f"\t\t\t\t\t\t{family['fallback_owner_tag']} = {{\n"
+        f"\t\t\t\t\t\t{delivery['fallback_owner_tag']} = {{\n"
     )
-    names = [f"{family['ship_name_prefix']} {i:02d}" for i in range(1, 11)]
+    names = [
+        f"{family['ship_name_prefix']} {i:02d}"
+        for i in range(1, ships_per_batch + 1)
+    ]
     for ship_name in names:
         text += CREATE_SHIP_BLOCK.format(
             i="\t" * 7,
@@ -284,7 +292,9 @@ def render_home_delivery(family: dict) -> str:
     preset variant's name_group applies. Britain splits by date because its
     1936 and 1939 destroyer presets differ.
     """
-    own = family["own_country"]
+    delivery = family["delivery"]
+    own = delivery["own_country"]
+    ships_per_batch = delivery["ships_per_batch"]
     slug = family["flag_slug"]
     text = (
         "\t\t\t\t\tif = {\n"
@@ -295,7 +305,7 @@ def render_home_delivery(family: dict) -> str:
             "\t\t\t\t\t\tif = {\n"
             "\t\t\t\t\t\t\tlimit = { date < 1939.1.1 }\n"
         )
-        for _ in range(10):
+        for _ in range(ships_per_batch):
             text += PRESET_CREATE_SHIP_BLOCK.format(
                 i="\t" * 7,
                 hull=own["preset_1936"]["hull"],
@@ -305,7 +315,7 @@ def render_home_delivery(family: dict) -> str:
             "\t\t\t\t\t\t}\n"
             "\t\t\t\t\t\telse = {\n"
         )
-        for _ in range(10):
+        for _ in range(ships_per_batch):
             text += PRESET_CREATE_SHIP_BLOCK.format(
                 i="\t" * 7,
                 hull=own["preset_1939"]["hull"],
@@ -313,7 +323,7 @@ def render_home_delivery(family: dict) -> str:
             )
         text += "\t\t\t\t\t\t}\n"
     else:
-        for _ in range(10):
+        for _ in range(ships_per_batch):
             text += PRESET_CREATE_SHIP_BLOCK.format(
                 i="\t" * 6,
                 hull=own["preset_1936"]["hull"],
@@ -326,24 +336,26 @@ def render_home_delivery(family: dict) -> str:
     return text
 
 
-def render_decision(family: dict, owner: str, batches: int) -> str:
+def render_decision(family: dict) -> str:
     text = TEMPLATE_HEADER.format(decision_key=family["decision_key"])
     text += render_techs(family)
     text += render_variant(family)
-    text += render_delivery(family, owner, batches)
+    text += render_delivery(family)
     text += TEMPLATE_FOOTER
     return text
 
 
 def main(argv: list[str]) -> int:
     out_dir = Path(argv[1]) if len(argv) > 1 else DEFAULT_OUT
-    config = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    owner = config["owner_tag"]
-    batches = config["batches"]
+    try:
+        config = load_oob_config(DATA_PATH)
+    except SchemaError as error:
+        print(f"ERROR {error}", file=sys.stderr)
+        return 1
 
     text = "universal_navy_builder_category = {\n"
     text += "\n".join(
-        render_decision(family, owner, batches) for family in config["families"]
+        render_decision(family) for family in config["families"]
     )
     text += "}\n"
 

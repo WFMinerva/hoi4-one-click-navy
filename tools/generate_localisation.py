@@ -3,15 +3,15 @@
 
 This generator writes to a TEMPORARY output directory only. Per
 docs/ARCHITECTURE.md it must NOT overwrite src/ until its output is proven
-byte-for-byte equivalent to the v6.3 stable baseline and a human review plus
-in-game regression have been completed.
+byte-for-byte equivalent to the current stable baseline and a human review
+plus any necessary in-game regression have been completed.
 
 Usage:
     python tools/generate_localisation.py [output_dir]
 
 If output_dir is omitted, it defaults to tools/_generated_localisation/.
 The files are written with a UTF-8 BOM, LF newlines, and a single trailing LF,
-matching the v6.3 baseline byte layout.
+matching the frozen baseline byte layout.
 
 Key order per language file (fixed by the baseline): category, category_desc,
 the first family's name/desc/tt triple, the shared trigger tooltip keys, then
@@ -22,9 +22,10 @@ HOI4 escape that must reach the .yml unchanged, so no escaping happens here.
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
+
+from oob_schema import SchemaError, load_oob_config
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "oob_families.json"
@@ -63,7 +64,11 @@ def render_language(config: dict, language: str) -> str:
 
 def main(argv: list[str]) -> int:
     out_dir = Path(argv[1]) if len(argv) > 1 else DEFAULT_OUT
-    config = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    try:
+        config = load_oob_config(DATA_PATH)
+    except SchemaError as error:
+        print(f"ERROR {error}", file=sys.stderr)
+        return 1
 
     for language in config["localisation"]["languages"]:
         text = render_language(config, language)

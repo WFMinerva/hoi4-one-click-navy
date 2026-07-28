@@ -10,6 +10,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from oob_schema import SchemaError, load_oob_config
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "project.json"
@@ -148,10 +150,12 @@ def brace_pairs(text: str, validation: Validation) -> dict[int, int]:
     return pairs
 
 
-def find_hungary_if_blocks(text: str, validation: Validation) -> list[str]:
+def find_tag_if_blocks(text: str, tag: str, validation: Validation) -> list[str]:
     pairs = brace_pairs(text, validation)
     blocks: list[str] = []
-    tag_pattern = re.compile(r"limit\s*=\s*\{\s*tag\s*=\s*HUN\s*\}")
+    tag_pattern = re.compile(
+        rf"limit\s*=\s*\{{\s*tag\s*=\s*{re.escape(tag)}\s*\}}"
+    )
     for match in tag_pattern.finditer(text):
         candidates = [
             start
@@ -172,19 +176,22 @@ def load_batch_families(validation: Validation) -> list[dict]:
     families; project.json no longer duplicates these fields.
     """
     try:
-        data = json.loads(OOB_DATA_PATH.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as error:
-        validation.errors.append(f"Cannot read {OOB_DATA_PATH.relative_to(ROOT)}: {error}")
+        data = load_oob_config(OOB_DATA_PATH)
+    except SchemaError as error:
+        validation.errors.append(str(error))
         return []
     families = []
     for family in data["families"]:
+        delivery = family["delivery"]
         families.append(
             {
                 "name": family["name"],
                 "glob": f"{family['oob_slug']}_b*.txt",
                 "oob_prefix": f"{family['oob_slug']}_",
-                "batches": data["batches"],
-                "ships_per_batch": data["ships_per_batch"],
+                "oob_slug": family["oob_slug"],
+                "fixed_oob_executor_tag": delivery["fixed_oob_executor_tag"],
+                "batches": delivery["batches"],
+                "ships_per_batch": delivery["ships_per_batch"],
             }
         )
     return families
@@ -199,11 +206,7 @@ def validate_batches(families: list[dict], mod_directory: Path, validation: Vali
         / "universal_navy_builder_decisions.txt"
     )
     text = decisions.read_text(encoding="utf-8-sig")
-    hungary_blocks = find_hungary_if_blocks(text, validation)
-    validation.require(
-        len(hungary_blocks) == len(families),
-        "Expected one tag = HUN block for each configured batch family",
-    )
+    fixed_oob_blocks = 0
 
     for family in families:
         files = sorted(units.glob(family["glob"]))
@@ -232,20 +235,31 @@ def validate_batches(families: list[dict], mod_directory: Path, validation: Vali
             f'{family["ships_per_batch"]} ships'
         )
 
-    for index, block in enumerate(hungary_blocks, 1):
+        tag = family["fixed_oob_executor_tag"]
+        tag_blocks = find_tag_if_blocks(text, tag, validation)
+        marker = re.compile(
+            rf'(?m)^\s*load_oob\s*=\s*"{re.escape(family["oob_slug"])}_b'
+        )
+        matching_blocks = [block for block in tag_blocks if marker.search(block)]
+        validation.require(
+            len(matching_blocks) == 1,
+            f'{family["name"]}: expected one tag = {tag} fixed-OOB delivery block',
+        )
+        if len(matching_blocks) != 1:
+            continue
+        fixed_oob_blocks += 1
+        block = matching_blocks[0]
         validation.require(
             not re.search(r"(?m)^\s*create_ship\s*=", block),
-            f"Hungary delivery block {index} regressed to create_ship",
+            f'{family["name"]}: fixed-OOB delivery block regressed to create_ship',
         )
-        load_count = len(
-            re.findall(r'(?m)^\s*load_oob\s*=\s*"OCNB_HUN_', block)
-        )
+        load_count = len(marker.findall(block))
         validation.require(
-            load_count == families[index - 1]["batches"],
-            f"Hungary delivery block {index}: expected 256 load_oob branches, "
+            load_count == family["batches"],
+            f'{family["name"]}: expected {family["batches"]} load_oob branches, '
             f"found {load_count}",
         )
-    validation.note(f"Hungary fixed-OOB branches: {len(hungary_blocks)}")
+    validation.note(f"Fixed-OOB delivery branches: {fixed_oob_blocks}")
 
 
 def validate_localisation(mod_directory: Path, validation: Validation) -> None:

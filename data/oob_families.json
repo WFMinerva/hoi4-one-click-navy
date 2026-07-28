@@ -1,9 +1,6 @@
 {
-  "schema_version": 2,
-  "description": "Structured parameters for the three universal fixed-port OOB batch families. Rebuilds history/units/OCNB_HUN_* OOB files and common/decisions/universal_navy_builder_decisions.txt exactly as the v6.3 stable baseline.",
-  "owner_tag": "HUN",
-  "batches": 256,
-  "ships_per_batch": 10,
+  "schema_version": 3,
+  "description": "Structured parameters for the universal fixed-port OOB batch families. Rebuilds the v6.4 OOB, decisions, and localisation baseline byte-for-byte while allowing delivery counts and fixed-OOB executors to vary by family.",
   "families": [
     {
       "name": "british_destroyers_portsmouth",
@@ -20,16 +17,22 @@
       "flag_slug": "OCNB_british_destroyer",
       "variant_created_flag": "OCNB_battle_class_variant_created_v2",
       "manpower": 4000,
-      "fallback_owner_tag": "ENG",
-      "own_country": {
-        "tag": "ENG",
-        "preset_1936": {
-          "name": "E/F/G/H Class",
-          "hull": "ship_hull_light_2"
-        },
-        "preset_1939": {
-          "name": "J/K/N Class",
-          "hull": "ship_hull_light_3"
+      "delivery": {
+        "strategy": "fixed_oob_then_home_preset_else_reference_transfer",
+        "fixed_oob_executor_tag": "HUN",
+        "batches": 256,
+        "ships_per_batch": 10,
+        "fallback_owner_tag": "ENG",
+        "own_country": {
+          "tag": "ENG",
+          "preset_1936": {
+            "name": "E/F/G/H Class",
+            "hull": "ship_hull_light_2"
+          },
+          "preset_1939": {
+            "name": "J/K/N Class",
+            "hull": "ship_hull_light_3"
+          }
         }
       },
       "tech_indent_shallow": true,
@@ -107,14 +110,20 @@
       "flag_slug": "OCNB_italian_light_cruiser",
       "variant_created_flag": "OCNB_italian_light_cruiser_variant_created",
       "manpower": 12000,
-      "fallback_owner_tag": "ITA",
-      "own_country": {
-        "tag": "ITA",
-        "preset_1936": {
-          "name": "Duca degli Abruzzi Class",
-          "hull": "ship_hull_cruiser_2"
-        },
-        "preset_1939": null
+      "delivery": {
+        "strategy": "fixed_oob_then_home_preset_else_reference_transfer",
+        "fixed_oob_executor_tag": "HUN",
+        "batches": 256,
+        "ships_per_batch": 10,
+        "fallback_owner_tag": "ITA",
+        "own_country": {
+          "tag": "ITA",
+          "preset_1936": {
+            "name": "Duca degli Abruzzi Class",
+            "hull": "ship_hull_cruiser_2"
+          },
+          "preset_1939": null
+        }
       },
       "tech_indent_shallow": false,
       "techs": [
@@ -186,14 +195,20 @@
       "flag_slug": "OCNB_german_submarine",
       "variant_created_flag": "OCNB_german_submarine_variant_created",
       "manpower": 3000,
-      "fallback_owner_tag": "GER",
-      "own_country": {
-        "tag": "GER",
-        "preset_1936": {
-          "name": "Type VII",
-          "hull": "ship_hull_submarine_2"
-        },
-        "preset_1939": null
+      "delivery": {
+        "strategy": "fixed_oob_then_home_preset_else_reference_transfer",
+        "fixed_oob_executor_tag": "HUN",
+        "batches": 256,
+        "ships_per_batch": 10,
+        "fallback_owner_tag": "GER",
+        "own_country": {
+          "tag": "GER",
+          "preset_1936": {
+            "name": "Type VII",
+            "hull": "ship_hull_submarine_2"
+          },
+          "preset_1939": null
+        }
       },
       "tech_indent_shallow": false,
       "techs": [
