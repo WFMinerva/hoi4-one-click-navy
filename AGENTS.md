@@ -16,6 +16,12 @@
 - v6.4 正式包 SHA-256：`501ee95a0c7bfe96b2b337a0fec22dcf004407c10e2d279b58d687c6334176a1`（由 `tools/build_release.py` 确定性打包；zip 在仓库根目录，已被 .gitignore 排除，不入库）；
 - 稳定分支：`main`（唯一稳定基线分支）；历史功能分支 `codex/v6.4-architecture`、`codex/v6.4-own-preset-ships` 已合并。
 
+### 状态职责
+
+- 本文件负责当前工作状态、待办和授权边界；`docs/BASELINE.md` 负责稳定版本、发布物和验收证据；`project.json` 负责机器可读版本、路径和包哈希。
+- `docs/archive/`、旧交接单和故障记录只保存历史，不得覆盖上述现行入口。Git 实际状态与文档不一致时，先将差异标为“待验证”，不得自行改写稳定基准。
+- 结论统一使用 `docs/TESTING.md` 的证据等级。HEAD、CI 通过和生成器等价都不能单独把一个版本变成稳定基准。
+
 ## 当前待办（按优先级）
 
 1. **日本先进战列舰**：每次 4 艘，固定日本代表港口，科技和预设归执行国，日本本体不获得内容；先用 HUN 实测首批和第二批。建议先于航母开发（技术风险更低）。
@@ -47,6 +53,7 @@
 本 MOD 没有编译步骤，验证全部靠静态检查和实机测试：
 
 ```powershell
+python tools/self_test.py           # 检查器金丝雀：干净 fixture 通过，注入故障必须被拦截
 python tools/validate.py            # 基线比对、元数据一致、花括号、批次数量、本地化 BOM 等
 python tools/generate_oob.py; python tools/compare_oob.py              # 生成器等价：768 个批次 OOB
 python tools/generate_decisions.py; python tools/compare_decisions.py  # 生成器等价：通用决议文件

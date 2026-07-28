@@ -19,6 +19,9 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Test validators with injected faults
+        run: python tools/self_test.py
+
       - name: Run static validation
         run: python tools/validate.py
 

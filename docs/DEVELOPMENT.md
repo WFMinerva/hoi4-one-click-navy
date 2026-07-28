@@ -9,8 +9,11 @@
 在仓库根目录运行：
 
 ```powershell
+python tools/self_test.py
 python tools/validate.py
 ```
+
+`self_test.py` 是检查器金丝雀，只在临时目录创建合成 fixture：干净样例必须通过，旧 schema、重复标识、基线漂移、缺失 BOM、花括号错误和三个等价比较器的字节漂移必须被拦截。修改 `validate.py`、`oob_schema.py` 或任一 `compare_*.py` 后先运行它；它不修改 `src/` 或 `tests/baseline.sha256`。
 
 验证内容包括：
 
