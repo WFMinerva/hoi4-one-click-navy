@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
   "project": "One-Click Navy Builder",
-  "stable_version": "6.4",
-  "supported_game_version": "1.19.*",
+  "stable_version": "6.4.1",
+  "supported_game_version": "1.20.*",
   "required_dlc": [
     "Man the Guns"
   ],
   "mod_directory": "src/one_click_navy_builder_v63",
   "launcher_file": "src/one_click_navy_builder_v63.mod",
-  "release_sha256": "501ee95a0c7bfe96b2b337a0fec22dcf004407c10e2d279b58d687c6334176a1",
+  "release_sha256": "8b6c68ab89eca415ae5fc2bafbc0206a8d80fe8db6acb36928515db3671750f3",
   "baseline_manifest": "tests/baseline.sha256"
 }

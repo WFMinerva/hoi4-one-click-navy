@@ -8,12 +8,12 @@
 
 ## 当前状态快照
 
-> 快照日期：**2026-07-28**。接手时请先核对 [README.md](README.md)、[docs/BASELINE.md](docs/BASELINE.md) 和 `git log`/`git status`，确认本节没有过期；如有出入，以基线记录和 git 实际状态为准。
+> 快照日期：**2026-12-21**。接手时请先核对 [README.md](README.md)、[docs/BASELINE.md](docs/BASELINE.md) 和 `git log`/`git status`，确认本节没有过期；如有出入，以基线记录和 git 实际状态为准。
 
-- 稳定版本：**v6.4**（标签 `v6.4.0`），适配 HOI4 **1.19.\***，需要 DLC **Man the Guns**；
-- `src/` 是冻结的 v6.4 发布基线，与生成器输出逐字节一致，受 `tests/baseline.sha256` + `tools/validate.py` + GitHub Actions 保护；
-- v6.4 已由用户实机验收，并于 2026-07-27 通过 steamcmd 更新 Steam 工坊物品 `3765832437`；
-- v6.4 正式包 SHA-256：`501ee95a0c7bfe96b2b337a0fec22dcf004407c10e2d279b58d687c6334176a1`（由 `tools/build_release.py` 确定性打包；zip 在仓库根目录，已被 .gitignore 排除，不入库）；
+- 稳定版本：**v6.4.1**（标签 `v6.4.1`），适配 HOI4 **1.20.\***，需要 DLC **Man the Guns**；
+- `src/` 是冻结的 v6.4.1 发布基线，与生成器输出逐字节一致，受 `tests/baseline.sha256` + `tools/validate.py` + GitHub Actions 保护；
+- 工坊物品 `3765832437`。v6.4.1 经代理实测，用户本次免本人试玩并明确批准稳定转正。仅限本次，后续仍按原规则验收。游戏内显示名保留 v6.4，核版看 version 和包摘要。
+- v6.4.1 正式包 SHA-256：`8b6c68ab89eca415ae5fc2bafbc0206a8d80fe8db6acb36928515db3671750f3`（由 `tools/build_release.py` 确定性打包；zip 在仓库根目录，已被 .gitignore 排除，不入库）；
 - 稳定分支：`main`（唯一稳定基线分支）；历史功能分支 `codex/v6.4-architecture`、`codex/v6.4-own-preset-ships` 已合并。
 
 ### 状态职责
@@ -44,7 +44,7 @@
 | `tools/` | 生成器（`generate_*.py`）、等价比较（`compare_*.py`）、基线清单生成、静态校验（`validate.py`）、发布打包（`build_release.py`） | 可改；`_generated_*` 是临时输出目录，已被 gitignore，生成器不得写入 `src/` |
 | `tests/baseline.sha256` | 冻结基线的逐文件 SHA-256 清单 | **只在用户实机验收并宣布新稳定版后**，才能用 `tools/generate_baseline_manifest.py` 重新生成 |
 | `docs/` | 基线、开发、测试、架构、经验文档；`docs/archive/` 为历史文档 | 可更新；过时内容就地更新并标注日期，历史文档移入 archive |
-| 根目录 `一键建设海军_..._v6.4_正式版.zip` | v6.4 正式发布包 | 不入库（.gitignore），发布时重新打包 |
+| 根目录 `一键建设海军_..._v6.4.1_正式版.zip` | v6.4.1 正式发布包 | 不入库（.gitignore），发布时重新打包 |
 
 ## 通用规则
 
@@ -71,11 +71,11 @@ CI（GitHub Actions）在每次 push 和 PR 时运行以上全部检查。CI 通
 
 ### 不能乱动的文件
 
-- `src/`：冻结的 v6.4 基线，任何玩法修改只能在功能分支上进行；
+- `src/`：冻结的 v6.4.1 基线，任何玩法修改只能在功能分支上进行；
 - `tests/baseline.sha256`：见目录地图；
 - 本地化 YML：UTF-8 BOM、每个键只占一个物理行（游戏内换行用 `\n`）；
 - 已稳定运行的 OOB 文件：不为"编码统一"或格式整齐做装饰性改写；
-- 外部 `.mod` 与内部 `descriptor.mod` 的版本字段必须同步；`supported_version` 填游戏版本（`1.19.*`），不是 MOD 版本。
+- 外部 `.mod` 与内部 `descriptor.mod` 的版本字段必须同步；`supported_version` 填游戏版本（`1.20.*`），不是 MOD 版本。
 
 ### 授权边界
 
@@ -97,7 +97,7 @@ CI（GitHub Actions）在每次 push 和 PR 时运行以上全部检查。CI 通
 ## 不可违反的规则（仓库既有工作规则，原文保留）
 
 1. Read `docs/BASELINE.md` and `docs/PROJECT_EXPERIENCE.zh-CN.md` before changing gameplay files.
-2. Treat `src/` as the frozen v6.4 release baseline (byte-identical to generator output); update `tests/baseline.sha256` only after user-declared in-game acceptance.
+2. Treat `src/` as the frozen v6.4.1 release baseline (byte-identical to generator output); update `tests/baseline.sha256` only after user-declared in-game acceptance.
 3. Do not grant technologies, ship presets, or ships to a design-reference country.
 4. Do not reintroduce bare `create_ship` for the verified Hungarian repeat-delivery paths.
 5. Keep localisation values on one physical line; use `\n` for in-game line breaks.

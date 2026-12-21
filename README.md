@@ -6,7 +6,9 @@
 
 《一键建设海军》是面向《钢铁雄心 IV》单人沙盒玩法的玩家专用海军决议 MOD。它允许玩家立即获得预设舰队或舰艇，同时尽量不修改原版流程、AI、国策和无关国家。
 
-当前稳定版本为 **v6.4**，适配 **Hearts of Iron IV 1.19.x**，需要 **Man the Guns**。
+当前稳定版本为 **v6.4.1**，适配 **Hearts of Iron IV 1.20.x**，需要 **Man the Guns**。
+
+v6.4.1 修复中国、中共和满洲固定舰队的航母配机不足。建议新开局。更新前请备份旧档，已领取的舰队不会自动补机。为保留旧档识别，游戏内名称仍显示 v6.4，目录仍用 v63。实际版本见 descriptor.mod 的 version 字段。
 
 v6.4 起，当执行国就是设计参考国本体时（英国点英驱、意大利点意巡、德国点德潜），交付舰船改用该国原版自有预设（按开始日期分档），不再使用 OCNB 通用设计；科技授予与其余国家路径不变。
 
@@ -42,6 +44,8 @@ Documents/Paradox Interactive/Hearts of Iron IV/mod/
 
 ## 稳定性口径
 
+- v6.4.1 [实测与旧档边界](docs/BASELINE.md)，正式 ZIP SHA-256 为 `8b6c68ab89eca415ae5fc2bafbc0206a8d80fe8db6acb36928515db3671750f3`。
+
 - v6.4 的强国本体自有预设交付已由用户实机确认（1936/1939 英国、意大利、德国本体及匈牙利、非本体回归）；最近测试启动的 `error.log` 为空（日志确认，仅覆盖该次启动）；
 - v6.4 正式包 SHA-256：`501ee95a0c7bfe96b2b337a0fec22dcf004407c10e2d279b58d687c6334176a1`（2026-07-27 起由 `tools/build_release.py` 确定性打包并重记；此前手工打包的哈希 `280d5375…` 作废，两包内容同为 v6.4 基线 809 文件）；
 - v6.3 正式包 SHA-256：`0c8a0dabf950912f8d6c91695f059dac6f4531a0cb00990c84cd8e8def4a96b6`；
@@ -65,7 +69,9 @@ Documents/Paradox Interactive/Hearts of Iron IV/mod/
 
 ## English
 
-**One-Click Navy Builder** is a player-only naval decision mod for Hearts of Iron IV single-player sandbox play. It lets you instantly receive pre-designed fleets and ships through decisions, while leaving the vanilla flow, AI, national focuses and unrelated countries untouched. Current stable version: **v6.4**, for **HOI4 1.19.x**, requires **Man the Guns**.
+**One-Click Navy Builder** is a player-only naval decision mod for Hearts of Iron IV single-player sandbox play. It lets you instantly receive pre-designed fleets and ships through decisions, while leaving the vanilla flow, AI, national focuses and unrelated countries untouched. Current stable version: **v6.4.1**, for **HOI4 1.20.x**, requires **Man the Guns**.
+
+Version 6.4.1 fixes underfilled carriers in CHI, PRC and MAN fixed fleets. Existing fleets are unchanged. Back up saves and start a new game for full complements. The in-game name retains v6.4 for save recognition.
 
 - Country-specific fleets: CHI (modernized Beiyang Fleet, Beiyang memorial fleet), PRC (People's Navy, modernized capital fleet), MAN (Japanese-style preset fleet);
 - Universal decisions (repeatable, 0 PP, AI-blocked): advanced British-style destroyers, Italian-style light cruisers and German Type XXI submarines, 10 ships per execution;

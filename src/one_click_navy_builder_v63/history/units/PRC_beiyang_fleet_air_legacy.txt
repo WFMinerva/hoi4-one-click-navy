@@ -1,15 +1,35 @@
 # Full carrier naval bomber groups for the four newly created carriers.
 air_wings = {
 	"CNS Zhongshan" = {
-		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 60 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
 	}
 	"CNS Huangpu" = {
-		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 60 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
 	}
 	"CNS Fuxing" = {
-		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 60 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
 	}
 	"CNS Beiyang" = {
-		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 60 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
+		cv_nav_bomber_equipment_1 = { owner = "USA" amount = 10 }
 	}
 }
